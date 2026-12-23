@@ -1,0 +1,71 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v2-f22b2b5d1697ebc0bbe9f913c67af070095fbf9864a3224f080ccf1a6fe7f10f-8.4.28-6.75.0.6";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:19:"Doctrine\ORM\Events";s:8:"filename";s:84:"C:/Users/Elven/Downloads/MovieReviews/vendor/composer/../doctrine/orm/src/Events.php";}}s:9:"namespace";s:12:"Doctrine\ORM";s:4:"name";s:19:"Doctrine\ORM\Events";s:9:"shortName";s:6:"Events";s:11:"isInterface";b:0;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:32;s:10:"docComment";s:81:"/**
+ * Container for all ORM events.
+ *
+ * This class cannot be instantiated.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:12;s:7:"endLine";i:123;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:0:{}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:13:{s:9:"preRemove";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:9:"preRemove";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:11:"'preRemove'";s:10:"attributes";a:6:{s:9:"startLine";i:27;s:7:"endLine";i:27;s:13:"startTokenPos";i:49;s:12:"startFilePos";i:533;s:11:"endTokenPos";i:49;s:10:"endFilePos";i:543;}}s:10:"docComment";s:182:"/**
+ * The preRemove event occurs for a given entity before the respective
+ * EntityManager remove operation for that entity is executed.
+ *
+ * This is an entity lifecycle event.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:27;s:7:"endLine";i:27;s:11:"startColumn";i:5;s:9:"endColumn";i:41;}s:10:"postRemove";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:10:"postRemove";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:12:"'postRemove'";s:10:"attributes";a:6:{s:9:"startLine";i:35;s:7:"endLine";i:35;s:13:"startTokenPos";i:62;s:12:"startFilePos";i:790;s:11:"endTokenPos";i:62;s:10:"endFilePos";i:801;}}s:10:"docComment";s:188:"/**
+ * The postRemove event occurs for an entity after the entity has
+ * been deleted. It will be invoked after the database delete operations.
+ *
+ * This is an entity lifecycle event.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:35;s:7:"endLine";i:35;s:11:"startColumn";i:5;s:9:"endColumn";i:43;}s:10:"prePersist";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:10:"prePersist";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:12:"'prePersist'";s:10:"attributes";a:6:{s:9:"startLine";i:43;s:7:"endLine";i:43;s:13:"startTokenPos";i:75;s:12:"startFilePos";i:1044;s:11:"endTokenPos";i:75;s:10:"endFilePos";i:1055;}}s:10:"docComment";s:184:"/**
+ * The prePersist event occurs for a given entity before the respective
+ * EntityManager persist operation for that entity is executed.
+ *
+ * This is an entity lifecycle event.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:43;s:7:"endLine";i:43;s:11:"startColumn";i:5;s:9:"endColumn";i:43;}s:11:"postPersist";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:11:"postPersist";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:13:"'postPersist'";s:10:"attributes";a:6:{s:9:"startLine";i:52;s:7:"endLine";i:52;s:13:"startTokenPos";i:88;s:12:"startFilePos";i:1388;s:11:"endTokenPos";i:88;s:10:"endFilePos";i:1400;}}s:10:"docComment";s:269:"/**
+ * The postPersist event occurs for an entity after the entity has
+ * been made persistent. It will be invoked after the database insert operations.
+ * Generated primary key values are available in the postPersist event.
+ *
+ * This is an entity lifecycle event.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:52;s:7:"endLine";i:52;s:11:"startColumn";i:5;s:9:"endColumn";i:45;}s:9:"preUpdate";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:9:"preUpdate";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:11:"'preUpdate'";s:10:"attributes";a:6:{s:9:"startLine";i:60;s:7:"endLine";i:60;s:13:"startTokenPos";i:101;s:12:"startFilePos";i:1593;s:11:"endTokenPos";i:101;s:10:"endFilePos";i:1603;}}s:10:"docComment";s:135:"/**
+ * The preUpdate event occurs before the database update operations to
+ * entity data.
+ *
+ * This is an entity lifecycle event.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:60;s:7:"endLine";i:60;s:11:"startColumn";i:5;s:9:"endColumn";i:41;}s:10:"postUpdate";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:10:"postUpdate";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:12:"'postUpdate'";s:10:"attributes";a:6:{s:9:"startLine";i:68;s:7:"endLine";i:68;s:13:"startTokenPos";i:114;s:12:"startFilePos";i:1797;s:11:"endTokenPos";i:114;s:10:"endFilePos";i:1808;}}s:10:"docComment";s:135:"/**
+ * The postUpdate event occurs after the database update operations to
+ * entity data.
+ *
+ * This is an entity lifecycle event.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:68;s:7:"endLine";i:68;s:11:"startColumn";i:5;s:9:"endColumn";i:43;}s:8:"postLoad";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:8:"postLoad";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:10:"'postLoad'";s:10:"attributes";a:6:{s:9:"startLine";i:81;s:7:"endLine";i:81;s:13:"startTokenPos";i:127;s:12:"startFilePos";i:2318;s:11:"endTokenPos";i:127;s:10:"endFilePos";i:2327;}}s:10:"docComment";s:433:"/**
+ * The postLoad event occurs for an entity after the entity has been loaded
+ * into the current EntityManager from the database or after the refresh operation
+ * has been applied to it.
+ *
+ * Note that the postLoad event occurs for an entity before any associations have been
+ * initialized. Therefore, it is not safe to access associations in a postLoad callback
+ * or event handler.
+ *
+ * This is an entity lifecycle event.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:81;s:7:"endLine";i:81;s:11:"startColumn";i:5;s:9:"endColumn";i:39;}s:17:"loadClassMetadata";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:17:"loadClassMetadata";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:19:"'loadClassMetadata'";s:10:"attributes";a:6:{s:9:"startLine";i:87;s:7:"endLine";i:87;s:13:"startTokenPos";i:140;s:12:"startFilePos";i:2528;s:11:"endTokenPos";i:140;s:10:"endFilePos";i:2546;}}s:10:"docComment";s:143:"/**
+ * The loadClassMetadata event occurs after the mapping metadata for a class
+ * has been loaded from a mapping source (attributes/xml).
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:87;s:7:"endLine";i:87;s:11:"startColumn";i:5;s:9:"endColumn";i:57;}s:23:"onClassMetadataNotFound";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:23:"onClassMetadataNotFound";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:25:"'onClassMetadataNotFound'";s:10:"attributes";a:6:{s:9:"startLine";i:93;s:7:"endLine";i:93;s:13:"startTokenPos";i:153;s:12:"startFilePos";i:2710;s:11:"endTokenPos";i:153;s:10:"endFilePos";i:2734;}}s:10:"docComment";s:100:"/**
+ * The onClassMetadataNotFound event occurs whenever loading metadata for a class
+ * failed.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:93;s:7:"endLine";i:93;s:11:"startColumn";i:5;s:9:"endColumn";i:69;}s:8:"preFlush";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:8:"preFlush";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:10:"'preFlush'";s:10:"attributes";a:6:{s:9:"startLine";i:100;s:7:"endLine";i:100;s:13:"startTokenPos";i:166;s:12:"startFilePos";i:3015;s:11:"endTokenPos";i:166;s:10:"endFilePos";i:3024;}}s:10:"docComment";s:228:"/**
+ * The preFlush event occurs when the EntityManager#flush() operation is invoked,
+ * but before any changes to managed entities have been calculated. This event is
+ * always raised right after EntityManager#flush() call.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:100;s:7:"endLine";i:100;s:11:"startColumn";i:5;s:9:"endColumn";i:39;}s:7:"onFlush";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:7:"onFlush";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:9:"'onFlush'";s:10:"attributes";a:6:{s:9:"startLine";i:108;s:7:"endLine";i:108;s:13:"startTokenPos";i:179;s:12:"startFilePos";i:3385;s:11:"endTokenPos";i:179;s:10:"endFilePos";i:3393;}}s:10:"docComment";s:305:"/**
+ * The onFlush event occurs when the EntityManager#flush() operation is invoked,
+ * after any changes to managed entities have been determined but before any
+ * actual database operations are executed. The event is only raised if there is
+ * actually something to do for the underlying UnitOfWork.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:108;s:7:"endLine";i:108;s:11:"startColumn";i:5;s:9:"endColumn";i:37;}s:9:"postFlush";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:9:"postFlush";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:11:"'postFlush'";s:10:"attributes";a:6:{s:9:"startLine";i:116;s:7:"endLine";i:116;s:13:"startTokenPos";i:192;s:12:"startFilePos";i:3783;s:11:"endTokenPos";i:192;s:10:"endFilePos";i:3793;}}s:10:"docComment";s:332:"/**
+ * The postFlush event occurs when the EntityManager#flush() operation is invoked and
+ * after all actual database operations are executed successfully. The event is only raised if there is
+ * actually something to do for the underlying UnitOfWork. The event won't be raised if an error occurs during the
+ * flush operation.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:116;s:7:"endLine";i:116;s:11:"startColumn";i:5;s:9:"endColumn";i:41;}s:7:"onClear";a:12:{s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:4:"name";s:7:"onClear";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:9:"'onClear'";s:10:"attributes";a:6:{s:9:"startLine";i:122;s:7:"endLine";i:122;s:13:"startTokenPos";i:205;s:12:"startFilePos";i:4006;s:11:"endTokenPos";i:205;s:10:"endFilePos";i:4014;}}s:10:"docComment";s:165:"/**
+ * The onClear event occurs when the EntityManager#clear() operation is invoked,
+ * after all references to entities have been removed from the unit of work.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:122;s:7:"endLine";i:122;s:11:"startColumn";i:5;s:9:"endColumn";i:37;}}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:1:{s:11:"__construct";a:20:{s:4:"name";s:11:"__construct";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:75:"/**
+ * Private constructor. This class is not meant to be instantiated.
+ */";s:9:"startLine";i:17;s:7:"endLine";i:19;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:4;s:9:"namespace";s:12:"Doctrine\ORM";s:18:"declaringClassName";s:19:"Doctrine\ORM\Events";s:21:"implementingClassName";s:19:"Doctrine\ORM\Events";s:16:"currentClassName";s:19:"Doctrine\ORM\Events";s:9:"aliasName";N;}}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}

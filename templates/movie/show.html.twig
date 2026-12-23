@@ -1,0 +1,128 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ movie }}: reviews{% endblock %}
+{% block meta_description %}Reviews of {{ movie }} directed by {{ movie.director.name }}{% if movie.reviewCount %}, rated {{ movie.averageRating|number_format(1) }}/5 from {{ movie.reviewCount }} reviews{% endif %}.{% endblock %}
+
+{% block hero %}
+    <section class="movie-hero" style="--hue: {{ movie.title|hue }}">
+        <div class="container py-4 py-lg-5">
+            <div class="row g-4 align-items-start">
+                <div class="col-5 col-md-3">{{ include('_partials/_poster.html.twig', {movie: movie, eager: true}) }}</div>
+                <div class="col-md-9">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb small mb-2">
+                            <li class="breadcrumb-item"><a href="{{ path('app_movie_index') }}">Movies</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ movie.title }}</li>
+                        </ol>
+                    </nav>
+                    <h1 class="display-6 fw-bold mb-1">{{ movie.title }} <span class="fw-light opacity-75">({{ movie.releaseYear }})</span></h1>
+                    <p class="mb-3 opacity-75">
+                        {{ movie.runningTimeLabel }}
+                        {% for genre in movie.genres %} &middot; <a class="link-light" href="{{ path('app_movie_index', {'genres[]': genre.slug}) }}">{{ genre.name }}</a>{% endfor %}
+                    </p>
+
+                    <dl class="row mb-3 movie-facts">
+                        <dt class="col-sm-2">Director</dt>
+                        <dd class="col-sm-10">
+                            <a class="link-light fw-semibold" href="{{ path('app_director_show', {slug: movie.director.slug}) }}">{{ movie.director.name }}</a>
+                            {% if director_summary and not director_summary.isEmpty %}
+                                <span class="ms-2 small opacity-75">{{ awd_rating_stars(director_summary.average, {size: 'sm'}) }} {{ director_summary.average|number_format(1) }} as a director ({{ director_summary.count }})</span>
+                            {% endif %}
+                        </dd>
+                        <dt class="col-sm-2">Starring</dt>
+                        <dd class="col-sm-10">
+                            {% for actor in movie.cast %}<a class="link-light" href="{{ path('app_movie_index', {q: actor.name}) }}">{{ actor.name }}</a>{{ not loop.last ? ', ' }}{% endfor %}
+                        </dd>
+                    </dl>
+
+                    {% if movie.synopsis %}<p class="lead fs-6 mb-3">{{ movie.synopsis }}</p>{% endif %}
+
+                    <div class="d-flex flex-wrap gap-2">
+                        {% if my_review %}
+                            <a href="{{ path('app_review_edit', {id: my_review.id}) }}" class="btn btn-warning">Edit your review</a>
+                        {% elseif is_granted('ROLE_USER') %}
+                            <a href="{{ path('app_review_new', {slug: movie.slug}) }}" class="btn btn-warning">Write a review</a>
+                        {% else %}
+                            <a href="{{ path('app_login') }}" class="btn btn-warning">Log in to review</a>
+                        {% endif %}
+                        {% if my_review %}
+                            <span class="btn btn-outline-light watched-btn disabled" aria-disabled="true"><span aria-hidden="true">✓</span> Watched (you reviewed it)</span>
+                        {% elseif is_granted('ROLE_USER') %}
+                            {# Watched toggle: plain POST without JavaScript, fetch() + JSON with watched_controller.js. #}
+                            <form method="post" action="{{ path('app_movie_watched', {slug: movie.slug}) }}" data-controller="watched" data-action="submit->watched#toggle">
+                                <input type="hidden" name="_token" value="{{ csrf_token('watched-' ~ movie.id) }}">
+                                <button type="submit" class="btn btn-outline-light watched-btn" aria-pressed="{{ has_watched ? 'true' : 'false' }}" data-watched-target="button">
+                                    <span aria-hidden="true" data-watched-target="icon">{{ has_watched ? '✓' : '+' }}</span>
+                                    <span data-watched-target="label">{{ has_watched ? 'Watched' : 'Mark as watched' }}</span>
+                                </button>
+                            </form>
+                        {% endif %}
+                        {% if is_granted('MOVIE_EDIT', movie) %}
+                            <a href="{{ path('app_movie_edit', {slug: movie.slug}) }}" class="btn btn-outline-light">Edit details</a>
+                        {% endif %}
+                        {% if is_granted('MOVIE_DELETE', movie) %}
+                            <form method="post" action="{{ path('app_movie_delete', {slug: movie.slug}) }}"
+                                  data-controller="confirm" data-confirm-title-value="Delete {{ movie.title }}?" data-confirm-button-value="Delete film" data-confirm-message-value="Delete {{ movie.title }} and all {{ movie.reviewCount }} of its reviews? This cannot be undone." data-action="confirm#ask">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete-movie-' ~ movie.id) }}">
+                                <button type="submit" class="btn btn-outline-danger">Delete movie</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                    {% if movie.addedBy %}<p class="small opacity-75 mt-3 mb-0">Added by {{ movie.addedBy.displayName }} on {{ movie.createdAt|date('j M Y') }}</p>{% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block body %}
+    <div class="row g-4">
+        <aside class="col-lg-4 order-lg-2" aria-labelledby="rating-heading">
+            <div class="rating-panel">
+                <h2 id="rating-heading" class="h5">Audience rating</h2>
+                {% if summary.isEmpty %}
+                    <p class="text-body-secondary mb-0">No reviews yet. Yours could be the first.</p>
+                {% else %}
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <span class="rating-big">{{ summary.average|number_format(1) }}</span>
+                        <div>
+                            {{ awd_rating_stars(summary.average, {size: 'lg'}) }}
+                            <div class="small text-body-secondary">{{ summary.count }} {{ summary.count == 1 ? 'review' : 'reviews' }}</div>
+                        </div>
+                    </div>
+                    {{ awd_rating_summary(summary) }}
+                    <p class="small text-body-secondary mt-3 mb-0">
+                        Ranking score <strong>{{ weighted_rating|number_format(2) }}</strong>
+                        <span data-bs-toggle="tooltip" title="A Bayesian average: films with few reviews are pulled towards the site-wide mean until they collect more.">ⓘ</span>
+                    </p>
+                {% endif %}
+            </div>
+        </aside>
+
+        <section class="col-lg-8 order-lg-1" aria-labelledby="reviews-heading">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 id="reviews-heading" class="h4 mb-0">Reviews</h2>
+                <form method="get" class="d-flex align-items-center gap-2" data-controller="autosubmit">
+                    <label for="review-sort" class="small text-nowrap">Sort by</label>
+                    <select id="review-sort" name="sort" class="form-select form-select-sm" data-action="autosubmit#submit">
+                        {% for label, value in constant('App\\Repository\\ReviewRepository::SORTS') %}
+                            <option value="{{ value }}" {{ value == sort ? 'selected' }}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <noscript><button class="btn btn-sm btn-secondary">Go</button></noscript>
+                </form>
+            </div>
+
+            {% for review in reviews %}
+                {{ include('_partials/_review_card.html.twig', {review: review}) }}
+            {% else %}
+                <div class="empty-state text-center py-5">
+                    <p class="fs-5">Nobody has reviewed {{ movie.title }} yet.</p>
+                    {% if is_granted('ROLE_USER') %}<a class="btn btn-warning" href="{{ path('app_review_new', {slug: movie.slug}) }}">Write the first review</a>{% endif %}
+                </div>
+            {% endfor %}
+
+            <nav class="mt-3 d-flex justify-content-center" aria-label="Review pages">{{ knp_pagination_render(reviews) }}</nav>
+        </section>
+    </div>
+{% endblock %}

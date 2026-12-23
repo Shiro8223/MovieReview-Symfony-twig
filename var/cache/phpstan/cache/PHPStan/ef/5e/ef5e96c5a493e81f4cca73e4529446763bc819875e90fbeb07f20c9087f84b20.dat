@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-52b1e3914a76ac17f3b5e8c691362aebdce778e75c5f7cac04f480a936c17900-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:72:"symfony\component\security\core\exception\authenticationserviceexception";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

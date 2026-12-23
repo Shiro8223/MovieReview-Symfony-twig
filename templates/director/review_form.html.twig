@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{# Params: form, director, review (null when creating) #}
+{% block title %}{{ review ? 'Edit your review of' : 'Review' }} {{ director.name }}{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-1">{{ review ? 'Edit your review of' : 'Your review of' }} <a href="{{ path('app_director_show', {slug: director.slug}) }}">{{ director.name }}</a></h1>
+    <p class="text-body-secondary mb-4">Rate their work as a director across their films. To review a single film, open the film instead.</p>
+    <div class="row g-4">
+        <div class="col-md-3 d-none d-md-block">
+            <div class="director-strip flex-wrap" aria-hidden="true">
+                {% for movie in director.directedMovies|slice(0, 6) %}<div style="width: 30%">{{ include('_partials/_poster.html.twig', {movie: movie}) }}</div>{% endfor %}
+            </div>
+        </div>
+        <div class="col-md-9">
+            {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+                {{ form_row(form.rating) }}
+                {{ form_row(form.headline) }}
+                {{ form_row(form.body) }}
+                {{ form_row(form.standoutFilm) }}
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="btn btn-warning px-4">{{ review ? 'Save changes' : 'Publish review' }}</button>
+                    <a href="{{ path('app_director_show', {slug: director.slug}) }}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            {{ form_end(form) }}
+            {% if review and is_granted('REVIEW_DELETE', review) %}
+                <div class="edit-delete">
+                    <span class="small text-body-secondary">Changed your mind about posting it?</span>
+                    {{ include('_partials/_delete_review_form.html.twig', {action: path('app_director_review_delete', {id: review.id}), token_id: 'delete-director-review-' ~ review.id, label: 'Delete this review'}) }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit review of {{ movie }}{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-1">Edit review of <a href="{{ path('app_movie_show', {slug: movie.slug}) }}">{{ movie }}</a></h1>
+    {% if not review.isAuthoredBy(app.user) %}
+        <p class="alert alert-info py-2 small">You are editing {{ review.author.displayName }}'s review as a moderator.</p>
+    {% endif %}
+    {{ include('review/_form.html.twig', {button_label: 'Save changes'}) }}
+    {% if is_granted('REVIEW_DELETE', review) %}
+        <div class="edit-delete">
+            <span class="small text-body-secondary">Changed your mind about posting it?</span>
+            {{ include('_partials/_delete_review_form.html.twig', {action: path('app_review_delete', {id: review.id}), token_id: 'delete-review-' ~ review.id, label: 'Delete this review'}) }}
+        </div>
+    {% endif %}
+{% endblock %}

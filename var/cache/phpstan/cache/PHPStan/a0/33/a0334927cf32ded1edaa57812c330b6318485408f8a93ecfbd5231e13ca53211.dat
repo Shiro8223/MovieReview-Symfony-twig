@@ -1,0 +1,153 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v3-6.75.0.6-8.4.28-080bed6222cf361f8613f5030f49cd198d8ab66bdce7fa3478d6397d8a123c13";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:39:"PHPUnit\Framework\Constraint\Constraint";s:8:"filename";s:100:"C:/Users/Elven/Downloads/MovieReviews/vendor/phpunit/phpunit/src/Framework/Constraint/Constraint.php";}}s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:4:"name";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"shortName";s:10:"Constraint";s:11:"isInterface";b:0;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:64;s:10:"docComment";s:112:"/**
+ * @no-named-arguments Parameter names are not covered by the backward compatibility promise for PHPUnit
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:36;s:7:"endLine";i:374;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:2:{i:0;s:9:"Countable";i:1;s:32:"PHPUnit\Framework\SelfDescribing";}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:0:{}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:14:{s:8:"__invoke";a:20:{s:4:"name";s:8:"__invoke";s:10:"parameters";a:1:{s:6:"actual";a:14:{s:4:"name";s:6:"actual";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:45;s:7:"endLine";i:45;s:11:"startColumn";i:36;s:9:"endColumn";i:48;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:61:"/**
+ * @template A
+ *
+ * @param A $actual
+ *
+ * @return A
+ */";s:9:"startLine";i:45;s:7:"endLine";i:50;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:33;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:8:"evaluate";a:20:{s:4:"name";s:8:"evaluate";s:10:"parameters";a:3:{s:5:"other";a:14:{s:4:"name";s:5:"other";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:64;s:7:"endLine";i:64;s:11:"startColumn";i:30;s:9:"endColumn";i:41;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}s:11:"description";a:14:{s:4:"name";s:11:"description";s:7:"default";a:2:{s:4:"code";s:2:"''";s:10:"attributes";a:6:{s:9:"startLine";i:64;s:7:"endLine";i:64;s:13:"startTokenPos";i:216;s:12:"startFilePos";i:1848;s:11:"endTokenPos";i:216;s:10:"endFilePos";i:1849;}}s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:64;s:7:"endLine";i:64;s:11:"startColumn";i:44;s:9:"endColumn";i:67;s:14:"parameterIndex";i:1;s:10:"isOptional";b:1;}s:12:"returnResult";a:14:{s:4:"name";s:12:"returnResult";s:7:"default";a:2:{s:4:"code";s:5:"false";s:10:"attributes";a:6:{s:9:"startLine";i:64;s:7:"endLine";i:64;s:13:"startTokenPos";i:225;s:12:"startFilePos";i:1873;s:11:"endTokenPos";i:225;s:10:"endFilePos";i:1877;}}s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"bool";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:64;s:7:"endLine";i:64;s:11:"startColumn";i:70;s:9:"endColumn";i:95;s:14:"parameterIndex";i:2;s:10:"isOptional";b:1;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionUnionType";s:4:"data";a:1:{s:5:"types";a:2:{i:0;a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"bool";s:12:"isIdentifier";b:1;}}i:1;a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"null";s:12:"isIdentifier";b:1;}}}}}s:10:"attributes";a:0:{}s:10:"docComment";s:388:"/**
+ * Evaluates the constraint for parameter $other.
+ *
+ * If $returnResult is set to false (the default), an exception is thrown
+ * in case of a failure. null is returned otherwise.
+ *
+ * If $returnResult is true, the result of the evaluation is returned as
+ * a boolean value instead: true in case of success, false in case of a
+ * failure.
+ *
+ * @throws ExpectationFailedException
+ */";s:9:"startLine";i:64;s:7:"endLine";i:81;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:5:"count";a:20:{s:4:"name";s:5:"count";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:3:"int";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:52:"/**
+ * Counts the number of constraint elements.
+ */";s:9:"startLine";i:86;s:7:"endLine";i:89;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:7:"matches";a:20:{s:4:"name";s:7:"matches";s:10:"parameters";a:1:{s:5:"other";a:14:{s:4:"name";s:5:"other";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:97;s:7:"endLine";i:97;s:11:"startColumn";i:32;s:9:"endColumn";i:43;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"bool";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:191:"/**
+ * Evaluates the constraint for parameter $other. Returns true if the
+ * constraint is met, false otherwise.
+ *
+ * This method can be overridden to implement the evaluation algorithm.
+ */";s:9:"startLine";i:97;s:7:"endLine";i:100;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:4:"fail";a:20:{s:4:"name";s:4:"fail";s:10:"parameters";a:3:{s:5:"other";a:14:{s:4:"name";s:5:"other";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:107;s:7:"endLine";i:107;s:11:"startColumn";i:29;s:9:"endColumn";i:40;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}s:11:"description";a:14:{s:4:"name";s:11:"description";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:107;s:7:"endLine";i:107;s:11:"startColumn";i:43;s:9:"endColumn";i:61;s:14:"parameterIndex";i:1;s:10:"isOptional";b:0;}s:17:"comparisonFailure";a:14:{s:4:"name";s:17:"comparisonFailure";s:7:"default";a:2:{s:4:"code";s:4:"null";s:10:"attributes";a:6:{s:9:"startLine";i:107;s:7:"endLine";i:107;s:13:"startTokenPos";i:379;s:12:"startFilePos";i:2855;s:11:"endTokenPos";i:379;s:10:"endFilePos";i:2858;}}s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionUnionType";s:4:"data";a:1:{s:5:"types";a:2:{i:0;a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:46:"SebastianBergmann\Comparator\ComparisonFailure";s:12:"isIdentifier";b:0;}}i:1;a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"null";s:12:"isIdentifier";b:1;}}}}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:107;s:7:"endLine";i:107;s:11:"startColumn";i:64;s:9:"endColumn";i:107;s:14:"parameterIndex";i:2;s:10:"isOptional";b:1;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"never";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:122:"/**
+ * Throws an exception for the given compared value and test description.
+ *
+ * @throws ExpectationFailedException
+ */";s:9:"startLine";i:107;s:7:"endLine";i:128;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:28:"additionalFailureDescription";a:20:{s:4:"name";s:28:"additionalFailureDescription";s:10:"parameters";a:1:{s:5:"other";a:14:{s:4:"name";s:5:"other";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:136;s:7:"endLine";i:136;s:11:"startColumn";i:53;s:9:"endColumn";i:64;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:156:"/**
+ * Return additional failure description where needed.
+ *
+ * The function can be overridden to provide additional failure
+ * information like a diff
+ */";s:9:"startLine";i:136;s:7:"endLine";i:139;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:18:"failureDescription";a:20:{s:4:"name";s:18:"failureDescription";s:10:"parameters";a:1:{s:5:"other";a:14:{s:4:"name";s:5:"other";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:150;s:7:"endLine";i:150;s:11:"startColumn";i:43;s:9:"endColumn";i:54;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:288:"/**
+ * Returns the description of the failure.
+ *
+ * The beginning of failure messages is "Failed asserting that" in most
+ * cases. This method should return the second part of that sentence.
+ *
+ * To provide additional failure information additionalFailureDescription
+ * can be used.
+ */";s:9:"startLine";i:150;s:7:"endLine";i:153;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:15:"negatedToString";a:20:{s:4:"name";s:15:"negatedToString";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:453:"/**
+ * Returns the description of this constraint when it is wrapped in a
+ * LogicalNot operator.
+ *
+ * Override this method to author the negated description directly instead
+ * of letting LogicalNot rewrite the string returned by toString().
+ *
+ * The method shall return an empty string when it does not author its own
+ * negation. LogicalNot then falls back to toStringInContext() and, finally,
+ * to rewriting the string returned by toString().
+ */";s:9:"startLine";i:166;s:7:"endLine";i:169;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:25:"negatedFailureDescription";a:20:{s:4:"name";s:25:"negatedFailureDescription";s:10:"parameters";a:1:{s:5:"other";a:14:{s:4:"name";s:5:"other";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:183;s:7:"endLine";i:183;s:11:"startColumn";i:50;s:9:"endColumn";i:61;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:471:"/**
+ * Returns the description of the failure when this constraint is wrapped
+ * in a LogicalNot operator.
+ *
+ * By default, this combines the exported value with the string returned by
+ * negatedToString(). Overriding negatedToString() is therefore enough for
+ * most constraints. Override this method as well when the negated failure
+ * description does not have that shape.
+ *
+ * The method shall return an empty string when it does not author its own
+ * negation.
+ */";s:9:"startLine";i:183;s:7:"endLine";i:192;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:17:"toStringInContext";a:20:{s:4:"name";s:17:"toStringInContext";s:10:"parameters";a:2:{s:8:"operator";a:14:{s:4:"name";s:8:"operator";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:37:"PHPUnit\Framework\Constraint\Operator";s:12:"isIdentifier";b:0;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:206;s:7:"endLine";i:206;s:11:"startColumn";i:42;s:9:"endColumn";i:59;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}s:4:"role";a:14:{s:4:"name";s:4:"role";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:206;s:7:"endLine";i:206;s:11:"startColumn";i:62;s:9:"endColumn";i:72;s:14:"parameterIndex";i:1;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:448:"/**
+ * Returns a custom string representation of the constraint object when it
+ * appears in context of an $operator expression.
+ *
+ * The purpose of this method is to provide a meaningful descriptive string
+ * in context of operators such as LogicalAnd, LogicalOr, and LogicalXor.
+ *
+ * The method shall return empty string, when it does not handle
+ * customization by itself.
+ *
+ * For the LogicalNot case, override negatedToString() instead.
+ */";s:9:"startLine";i:206;s:7:"endLine";i:209;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:27:"failureDescriptionInContext";a:20:{s:4:"name";s:27:"failureDescriptionInContext";s:10:"parameters";a:3:{s:8:"operator";a:14:{s:4:"name";s:8:"operator";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:37:"PHPUnit\Framework\Constraint\Operator";s:12:"isIdentifier";b:0;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:225;s:7:"endLine";i:225;s:11:"startColumn";i:52;s:9:"endColumn";i:69;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}s:4:"role";a:14:{s:4:"name";s:4:"role";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:225;s:7:"endLine";i:225;s:11:"startColumn";i:72;s:9:"endColumn";i:82;s:14:"parameterIndex";i:1;s:10:"isOptional";b:0;}s:5:"other";a:14:{s:4:"name";s:5:"other";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:225;s:7:"endLine";i:225;s:11:"startColumn";i:85;s:9:"endColumn";i:96;s:14:"parameterIndex";i:2;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:476:"/**
+ * Returns the description of the failure when this constraint appears in
+ * context of an $operator expression.
+ *
+ * The purpose of this method is to provide a meaningful failure description
+ * in context of operators.
+ *
+ * The method shall return empty string, when it does not handle
+ * customization by itself.
+ *
+ * For the LogicalNot case, override negatedFailureDescription() instead.
+ *
+ * @deprecated https://github.com/sebastianbergmann/phpunit/issues/6686
+ */";s:9:"startLine";i:225;s:7:"endLine";i:234;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:6:"reduce";a:20:{s:4:"name";s:6:"reduce";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"self";s:12:"isIdentifier";b:0;}}s:10:"attributes";a:0:{}s:10:"docComment";s:2081:"/**
+ * Reduces the sub-expression starting at $this by skipping degenerate
+ * sub-expression and returns first descendant constraint that starts
+ * a non-reducible sub-expression.
+ *
+ * Returns $this for terminal constraints and for operators that start
+ * non-reducible sub-expression, or the nearest descendant of $this that
+ * starts a non-reducible sub-expression.
+ *
+ * A constraint expression may be modelled as a tree with non-terminal
+ * nodes (operators) and terminal nodes. For example:
+ *
+ *      LogicalOr           (operator, non-terminal)
+ *      + LogicalAnd        (operator, non-terminal)
+ *      | + IsType('int')   (terminal)
+ *      | + GreaterThan(10) (terminal)
+ *      + LogicalNot        (operator, non-terminal)
+ *        + IsType('array') (terminal)
+ *
+ * A degenerate sub-expression is a part of the tree, that effectively does
+ * not contribute to the evaluation of the expression it appears in. An example
+ * of degenerate sub-expression is a BinaryOperator constructed with single
+ * operand or nested BinaryOperators, each with single operand. An
+ * expression involving a degenerate sub-expression is equivalent to a
+ * reduced expression with the degenerate sub-expression removed, for example
+ *
+ *      LogicalAnd          (operator)
+ *      + LogicalOr         (degenerate operator)
+ *      | + LogicalAnd      (degenerate operator)
+ *      |   + IsType('int') (terminal)
+ *      + GreaterThan(10)   (terminal)
+ *
+ * is equivalent to
+ *
+ *      LogicalAnd          (operator)
+ *      + IsType('int')     (terminal)
+ *      + GreaterThan(10)   (terminal)
+ *
+ * because the subexpression
+ *
+ *      + LogicalOr
+ *        + LogicalAnd
+ *          + -
+ *
+ * is degenerate. Calling reduce() on the LogicalOr object above, as well
+ * as on LogicalAnd, shall return the IsType('int') instance.
+ *
+ * Other specific reductions can be implemented, for example cascade of
+ * LogicalNot operators
+ *
+ *      + LogicalNot
+ *        + LogicalNot
+ *          +LogicalNot
+ *           + IsTrue
+ *
+ * can be reduced to
+ *
+ *      LogicalNot
+ *      + IsTrue
+ */";s:9:"startLine";i:296;s:7:"endLine";i:299;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:25:"valueToTypeStringFragment";a:20:{s:4:"name";s:25:"valueToTypeStringFragment";s:10:"parameters";a:1:{s:5:"value";a:14:{s:4:"name";s:5:"value";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:304;s:7:"endLine";i:304;s:11:"startColumn";i:50;s:9:"endColumn";i:61;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:35:"/**
+ * @return non-empty-string
+ */";s:9:"startLine";i:304;s:7:"endLine";i:340;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:2;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}s:27:"assertEqualsUsingComparator";a:20:{s:4:"name";s:27:"assertEqualsUsingComparator";s:10:"parameters";a:5:{s:8:"expected";a:14:{s:4:"name";s:8:"expected";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:346;s:7:"endLine";i:346;s:11:"startColumn";i:58;s:9:"endColumn";i:72;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}s:6:"actual";a:14:{s:4:"name";s:6:"actual";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:346;s:7:"endLine";i:346;s:11:"startColumn";i:75;s:9:"endColumn";i:87;s:14:"parameterIndex";i:1;s:10:"isOptional";b:0;}s:5:"delta";a:14:{s:4:"name";s:5:"delta";s:7:"default";a:2:{s:4:"code";s:3:"0.0";s:10:"attributes";a:6:{s:9:"startLine";i:346;s:7:"endLine";i:346;s:13:"startTokenPos";i:1091;s:12:"startFilePos";i:10949;s:11:"endTokenPos";i:1091;s:10:"endFilePos";i:10951;}}s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"float";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:346;s:7:"endLine";i:346;s:11:"startColumn";i:90;s:9:"endColumn";i:107;s:14:"parameterIndex";i:2;s:10:"isOptional";b:1;}s:12:"canonicalize";a:14:{s:4:"name";s:12:"canonicalize";s:7:"default";a:2:{s:4:"code";s:5:"false";s:10:"attributes";a:6:{s:9:"startLine";i:346;s:7:"endLine";i:346;s:13:"startTokenPos";i:1100;s:12:"startFilePos";i:10975;s:11:"endTokenPos";i:1100;s:10:"endFilePos";i:10979;}}s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"bool";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:346;s:7:"endLine";i:346;s:11:"startColumn";i:110;s:9:"endColumn";i:135;s:14:"parameterIndex";i:3;s:10:"isOptional";b:1;}s:10:"ignoreCase";a:14:{s:4:"name";s:10:"ignoreCase";s:7:"default";a:2:{s:4:"code";s:5:"false";s:10:"attributes";a:6:{s:9:"startLine";i:346;s:7:"endLine";i:346;s:13:"startTokenPos";i:1109;s:12:"startFilePos";i:11001;s:11:"endTokenPos";i:1109;s:10:"endFilePos";i:11005;}}s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"bool";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:346;s:7:"endLine";i:346;s:11:"startColumn";i:138;s:9:"endColumn";i:161;s:14:"parameterIndex";i:4;s:10:"isOptional";b:1;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"void";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:84:"/**
+ * @throws ComparisonFailure
+ * @throws NoTestCaseObjectOnCallStackException
+ */";s:9:"startLine";i:346;s:7:"endLine";i:373;s:11:"startColumn";i:5;s:9:"endColumn";i:5;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:34;s:9:"namespace";s:28:"PHPUnit\Framework\Constraint";s:18:"declaringClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:21:"implementingClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:16:"currentClassName";s:39:"PHPUnit\Framework\Constraint\Constraint";s:9:"aliasName";N;}}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}

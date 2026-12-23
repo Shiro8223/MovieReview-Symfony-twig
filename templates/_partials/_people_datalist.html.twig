@@ -1,0 +1,4 @@
+{# Native HTML autocomplete for the director field: no JavaScript or API needed. Params: people (list<string>) #}
+<datalist id="people-datalist">
+    {% for name in people %}<option value="{{ name }}">{% endfor %}
+</datalist>

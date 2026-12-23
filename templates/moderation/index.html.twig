@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Moderation{% endblock %}
+
+{% block body %}
+    <div class="results-bar mb-3">
+        <div>
+            <h1 class="h3 mb-0">Moderation</h1>
+            <p class="small text-body-secondary mb-0">Reviews are live as soon as they are posted. Mark the fine ones as OK to clear them from the queue; a new report sends a review straight back here.</p>
+        </div>
+        <nav aria-label="Moderation pages">{{ knp_pagination_render(reviews) }}</nav>
+    </div>
+
+    <ul class="nav nav-tabs mb-3">
+        {% for k, label in {movies: 'Movie reviews', directors: 'Director reviews'} %}
+            <li class="nav-item">
+                <a class="nav-link {{ kind == k ? 'active' }}" {{ kind == k ? 'aria-current="page"' }} href="{{ path('app_moderation_index', {filter: filter, kind: k}) }}">
+                    {{ label }}
+                    {% if counts[k].queue %}<span class="badge text-bg-secondary ms-1">{{ counts[k].queue }}<span class="visually-hidden"> waiting</span></span>{% endif %}
+                    {% if counts[k].reported %}<span class="badge text-bg-danger ms-1">{{ counts[k].reported }}<span class="visually-hidden"> reported</span></span>{% endif %}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <ul class="nav nav-pills small mb-3" aria-label="Queue filter">
+        {% for label, f in filters %}
+            <li class="nav-item"><a class="nav-link {{ f == filter ? 'active' }}" {{ f == filter ? 'aria-current="page"' }} href="{{ path('app_moderation_index', {filter: f, kind: kind}) }}">{{ label }}</a></li>
+        {% endfor %}
+    </ul>
+
+    <div class="table-responsive">
+        <table class="table align-middle moderation-table">
+            <caption class="visually-hidden">{{ kind == 'directors' ? 'Director reviews' : 'Movie reviews' }}: {{ filter }}</caption>
+            <thead><tr><th scope="col">Review</th><th scope="col">{{ kind == 'directors' ? 'Director' : 'Film' }}</th><th scope="col">Author</th><th scope="col">Rating</th><th scope="col">Status</th><th scope="col" class="text-end">Actions</th></tr></thead>
+            <tbody>
+            {% for review in reviews %}
+                {% if kind == 'directors' %}
+                    {% set link = path('app_director_show', {slug: review.director.slug}) ~ '#director-review-' ~ review.id %}
+                    {% set subject = review.director.name %}
+                    {% set approve_action = path('app_moderation_director_approve', {id: review.id}) %}
+                    {% set approve_token = 'approve-director-' ~ review.id %}
+                {% else %}
+                    {% set link = path('app_movie_show', {slug: review.movie.slug}) ~ '#review-' ~ review.id %}
+                    {% set subject = review.movie %}
+                    {% set approve_action = path('app_moderation_approve', {id: review.id}) %}
+                    {% set approve_token = 'approve-' ~ review.id %}
+                {% endif %}
+                <tr class="{{ review.hidden ? 'table-warning' : (review.reportCount > 0 ? 'is-reported') }}">
+                    <td style="max-width: 26rem">
+                        <a href="{{ link }}" class="fw-semibold">{{ review.headline }}</a>
+                        <div class="small text-body-secondary text-truncate">{{ review.excerpt(120) }}</div>
+                    </td>
+                    <td class="small">{{ subject }}</td>
+                    <td class="small"><a href="{{ path('app_member_show', {id: review.author.id}) }}">{{ review.author.displayName }}</a></td>
+                    <td>{{ awd_rating_stars(review.rating, {size: 'sm'}) }}</td>
+                    <td class="small">
+                        {% if review.hidden %}
+                            <span class="status status--hidden">Hidden</span> {{ review.moderationNote }}
+                        {% elseif review.reportCount > 0 %}
+                            <span class="status status--reported">Reported &times;{{ review.reportCount }}</span>
+                            {% for label, n in reasons[review.id] ?? {} %}<div>{{ label }}{{ n > 1 ? ' (' ~ n ~ ')' }}</div>{% endfor %}
+                        {% elseif review.approved %}
+                            <span class="status status--approved">✓ Marked OK</span> <span class="text-body-secondary">{{ review.approvedAt|date('j M') }}</span>
+                        {% else %}
+                            <span class="status status--pending">Needs review</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                            {% if not review.hidden and not review.approved %}
+                                <form method="post" action="{{ approve_action }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token(approve_token) }}">
+                                    <input type="hidden" name="redirect" value="{{ app.request.requestUri }}">
+                                    <button type="submit" class="btn btn-sm btn-success text-nowrap">Mark as OK</button>
+                                </form>
+                            {% endif %}
+                            {% if kind == 'directors' %}
+                                {{ include('moderation/_visibility_form.html.twig', {review: review, action: path('app_moderation_director_visibility', {id: review.id}), token_id: 'moderate-director-' ~ review.id}) }}
+                            {% else %}
+                                {{ include('moderation/_visibility_form.html.twig', {review: review}) }}
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-body-secondary">{{ filter == 'queue' ? 'The queue is empty. Nice work.' : 'Nothing to show.' }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

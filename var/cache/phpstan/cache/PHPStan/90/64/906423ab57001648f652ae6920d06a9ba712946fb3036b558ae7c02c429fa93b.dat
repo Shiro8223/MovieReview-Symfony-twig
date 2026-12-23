@@ -1,0 +1,30 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v2-6fe04aa00b9f9973858b5c6a2859573c145f26ca9672cc5ef7b1dee39a194584-8.4.28-6.75.0.6";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:71:"Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface";s:8:"filename";s:122:"C:/Users/Elven/Downloads/MovieReviews/vendor/composer/../symfony/security-core/User/PasswordAuthenticatedUserInterface.php";}}s:9:"namespace";s:36:"Symfony\Component\Security\Core\User";s:4:"name";s:71:"Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface";s:9:"shortName";s:34:"PasswordAuthenticatedUserInterface";s:11:"isInterface";b:1;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:0;s:10:"docComment";s:1007:"/**
+ * For users that can be authenticated using a password.
+ *
+ * The __serialize/__unserialize() magic methods can be implemented on the user
+ * class to prevent hashed passwords from being put in the session storage.
+ * If the password is not stored at all in the session, getPassword() should
+ * return null after unserialization, and then, changing the user's password
+ * won't invalidate its sessions.
+ * In order to invalidate the user sessions while not storing the password hash
+ * in the session, it's also possible to hash the password hash before
+ * serializing it; crc32c is the only algorithm supported.
+ * For example:
+ *
+ *     public function __serialize(): array
+ *     {
+ *         $data = (array) $this;
+ *         $data["\0".self::class."\0password"] = hash('crc32c', $this->password);
+ *
+ *         return $data;
+ *     }
+ *
+ * Implement EquatableInterface if you need another logic.
+ *
+ * @author Robin Chalas <robin.chalas@gmail.com>
+ * @author Wouter de Jong <wouter@wouterj.nl>
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:40;s:7:"endLine";i:48;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:0:{}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:0:{}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:1:{s:11:"getPassword";a:20:{s:4:"name";s:11:"getPassword";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionUnionType";s:4:"data";a:1:{s:5:"types";a:2:{i:0;a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}i:1;a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"null";s:12:"isIdentifier";b:1;}}}}}s:10:"attributes";a:0:{}s:10:"docComment";s:156:"/**
+ * Returns the hashed password used to authenticate the user.
+ *
+ * Usually on authentication, a plain-text password will be compared to this value.
+ */";s:9:"startLine";i:47;s:7:"endLine";i:47;s:11:"startColumn";i:5;s:9:"endColumn";i:43;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:36:"Symfony\Component\Security\Core\User";s:18:"declaringClassName";s:71:"Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface";s:21:"implementingClassName";s:71:"Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface";s:16:"currentClassName";s:71:"Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface";s:9:"aliasName";N;}}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}

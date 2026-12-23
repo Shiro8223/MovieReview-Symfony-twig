@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for route in ['app_home', 'app_movie_index', 'app_director_index', 'app_review_index', 'app_terms'] %}
+    <url><loc>{{ url(route) }}</loc></url>
+{% endfor %}
+{% for movie in movies %}
+    <url><loc>{{ url('app_movie_show', {slug: movie.slug}) }}</loc><lastmod>{{ (movie.updatedAt ?? movie.createdAt)|date('Y-m-d') }}</lastmod></url>
+{% endfor %}
+{% for director in directors %}
+    <url><loc>{{ url('app_director_show', {slug: director.slug}) }}</loc></url>
+{% endfor %}
+</urlset>

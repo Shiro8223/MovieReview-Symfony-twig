@@ -1,0 +1,10 @@
+{# Movie poster, or a generated typographic placeholder when no cover art was uploaded. Params: movie, eager (bool) #}
+{% if movie.posterFilename %}
+    <img src="{{ upload_url(movie.posterFilename) }}" alt="Poster for {{ movie.title }}" class="poster"
+         loading="{{ eager|default(false) ? 'eager' : 'lazy' }}">
+{% else %}
+    <div class="poster poster--placeholder" style="--hue: {{ movie.title|hue }}" role="img" aria-label="No poster for {{ movie.title }}">
+        <span class="poster__title">{{ movie.title }}</span>
+        <span class="poster__year">{{ movie.releaseYear }}</span>
+    </div>
+{% endif %}

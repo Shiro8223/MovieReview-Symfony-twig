@@ -1,0 +1,36 @@
+{#
+    Reaction bar for one review. Params:
+      review   Review entity
+      counts   {type: n} for this review, or null when the page did not load counts (then only the total shows)
+      mine     the viewer's current reaction type, or ''
+
+    Members who may react get one form with a submit button per type (works without JavaScript);
+    reactions_controller.js upgrades it to fetch(). Everyone else sees read-only counts.
+#}
+{% set types = enum_cases('App\\Enum\\ReactionType') %}
+{% if counts is null %}
+    {% if review.reactionCount > 0 %}<span class="small text-body-secondary">{{ review.reactionCount }} {{ review.reactionCount == 1 ? 'reaction' : 'reactions' }}</span>{% endif %}
+{% elseif is_granted('REVIEW_REACT', review) %}
+    <form method="post" action="{{ path('app_review_react', {id: review.id}) }}" class="reactions" aria-label="React to this review"
+          data-controller="reactions" data-action="submit->reactions#submit" data-reactions-mine-value="{{ mine }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('react-' ~ review.id) }}">
+        {% for type in types %}
+            {% set n = counts[type.value] ?? 0 %}
+            <button type="submit" name="type" value="{{ type.value }}" class="reaction-btn" data-reactions-target="button" data-count="{{ n }}"
+                    aria-pressed="{{ mine == type.value ? 'true' : 'false' }}" title="{{ type.label }}">
+                <span aria-hidden="true">{{ type.emoji }}</span><span class="visually-hidden">{{ type.label }}</span>
+                <span class="reaction-btn__count" data-count>{{ n }}</span>
+            </button>
+        {% endfor %}
+    </form>
+{% else %}
+    <ul class="reactions reactions--readonly list-unstyled" aria-label="Reactions">
+        {% for type in types %}
+            {% set n = counts[type.value] ?? 0 %}
+            <li class="reaction-btn" data-count="{{ n }}" title="{{ type.label }}">
+                <span aria-hidden="true">{{ type.emoji }}</span><span class="visually-hidden">{{ type.label }}</span>
+                <span class="reaction-btn__count">{{ n }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

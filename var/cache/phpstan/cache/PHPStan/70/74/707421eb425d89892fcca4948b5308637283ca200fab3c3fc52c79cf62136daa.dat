@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-2ee6cfaa5f2d4fffa7e79a4dfdb9834e7cf9c5e8ee06936077f540dd1201b2a2-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:59:"symfony\bundle\frameworkbundle\command\secretsremovecommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

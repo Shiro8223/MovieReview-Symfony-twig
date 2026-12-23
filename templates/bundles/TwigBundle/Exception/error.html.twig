@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{# Production error page (overrides TwigBundle's default). Preview in dev at /_error/500. #}
+{% block title %}Something went wrong{% endblock %}
+
+{% block body %}
+    <div class="text-center py-5">
+        <p class="display-1 fw-bold mb-0">{{ status_code }}</p>
+        <h1 class="h3">{{ status_text }}</h1>
+        <p class="text-body-secondary">Sorry, something went wrong on our side. The team has been notified; please try again in a moment.</p>
+        <a class="btn btn-warning" href="{{ path('app_home') }}">Back to the homepage</a>
+    </div>
+{% endblock %}

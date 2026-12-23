@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-8a66f3594861e96fff61a6e6f94f1906ae1ed52bbfc3e54862e730b3cad6d47f-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:45:"symfony\component\console\input\inputargument";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

@@ -1,0 +1,59 @@
+{#
+    One director review. Params:
+      review          DirectorReview entity
+      show_director   bool: show which director it is about (profiles, moderation)
+#}
+{% set show_director = show_director|default(false) %}
+<article class="review-card {{ review.hidden ? 'review-card--hidden' }}" id="director-review-{{ review.id }}">
+    <header class="d-flex align-items-start gap-3 mb-2">
+        {{ include('_partials/_avatar.html.twig', {user: review.author, size: 44}) }}
+        <div class="flex-grow-1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                {{ awd_rating_stars(review.rating) }}
+                <h3 class="h6 mb-0">{{ review.headline }}</h3>
+            </div>
+            <div class="small text-body-secondary">
+                by <a href="{{ path('app_member_show', {id: review.author.id}) }}" class="link-secondary">{{ review.author.displayName }}</a>
+                {% if show_director %}
+                    on director <a href="{{ path('app_director_show', {slug: review.director.slug}) }}#director-review-{{ review.id }}" class="fw-semibold">{{ review.director.name }}</a>
+                {% endif %}
+                &middot; <time datetime="{{ review.createdAt|date('c') }}">{{ review.createdAt|date('j M Y') }}</time>
+                {% if review.updatedAt %}<span title="Edited {{ review.updatedAt|date('j M Y H:i') }}">(edited)</span>{% endif %}
+            </div>
+        </div>
+    </header>
+
+    {% if review.hidden %}
+        <div class="alert alert-warning py-2 small mb-2" role="note">
+            <strong>Hidden by a moderator.</strong> {{ review.moderationNote }}
+            Only you and the moderators can see this review; it does not count towards the director's rating.
+        </div>
+    {% endif %}
+
+    <div class="review-card__body">{{ review.body|nl2br }}</div>
+
+    <footer class="d-flex flex-wrap align-items-center gap-2 mt-3">
+        {% if review.standoutFilm %}
+            <span class="standout-film text-body-secondary">Stand-out film:
+                <a href="{{ path('app_movie_show', {slug: review.standoutFilm.slug}) }}">{{ review.standoutFilm }}</a></span>
+        {% endif %}
+        {% if is_granted('REVIEW_REPORT', review) %}
+            {{ include('_partials/_report_form.html.twig', {action: path('app_director_review_report', {id: review.id}), token_id: 'report-director-' ~ review.id, reported: (reported_ids ?? {})[review.id] ?? false, form_id: 'report-director-' ~ review.id}) }}
+        {% endif %}
+        <div class="ms-auto d-flex gap-2">
+            {% if is_granted('REVIEW_EDIT', review) %}
+                <a href="{{ path('app_director_review_edit', {id: review.id}) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+            {% endif %}
+            {% if is_granted('REVIEW_DELETE', review) %}
+                <form method="post" action="{{ path('app_director_review_delete', {id: review.id}) }}" class="d-inline"
+                      data-controller="confirm" data-confirm-title-value="Delete this director review?" data-confirm-message-value="It will be removed permanently. This cannot be undone." data-confirm-button-value="Delete review" data-action="confirm#ask">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete-director-review-' ~ review.id) }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            {% endif %}
+            {% if is_granted('REVIEW_MODERATE', review) %}
+                {{ include('moderation/_visibility_form.html.twig', {review: review, action: path('app_moderation_director_visibility', {id: review.id}), token_id: 'moderate-director-' ~ review.id}) }}
+            {% endif %}
+        </div>
+    </footer>
+</article>

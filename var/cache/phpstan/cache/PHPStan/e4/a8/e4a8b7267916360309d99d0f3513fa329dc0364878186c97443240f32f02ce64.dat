@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-cb4a69e7f702ec3888bddec58f8859ed8b778b28280c863ea73c3ca16cbdec49-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:56:"symfony\component\validator\exception\validatorexception";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

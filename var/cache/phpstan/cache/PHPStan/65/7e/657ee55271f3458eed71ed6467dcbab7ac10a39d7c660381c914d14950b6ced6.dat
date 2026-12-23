@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-438f9866745332b325d1756973e0d10595d90bc6f214ccdb639bd30d09c3c07a-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:61:"symfony\bundle\frameworkbundle\command\debugautowiringcommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

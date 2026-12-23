@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-92e69753770b9f95cafe04949d1f59f4967c953e695756586d69eb5eac3491bb-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:63:"symfony\bundle\frameworkbundle\command\builddebugcontainertrait";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

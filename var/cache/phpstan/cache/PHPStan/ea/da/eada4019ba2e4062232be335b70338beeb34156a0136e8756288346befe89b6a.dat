@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-c2d916d867d6593a2fe11e7c96d5089a2310c182e68b3d32b015a95f1a993ff4-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:52:"doctrine\dbal\exception\constraintviolationexception";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

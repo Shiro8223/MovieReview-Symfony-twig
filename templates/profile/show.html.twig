@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ own_profile ? 'My activity' : member.displayName }}{% endblock %}
+
+{% block body %}
+    <section class="profile-header d-flex flex-wrap align-items-center gap-3 mb-3">
+        {{ include('_partials/_avatar.html.twig', {user: member, size: 72}) }}
+        <div class="flex-grow-1">
+            <h1 class="h3 mb-1">{{ member.displayName }}
+                {% if 'ROLE_ADMIN' in member.roles %}<span class="badge text-bg-danger align-middle fs-6">Admin</span>
+                {% elseif 'ROLE_MODERATOR' in member.roles %}<span class="badge text-bg-warning align-middle fs-6">Moderator</span>{% endif %}
+            </h1>
+            <ul class="profile-stats list-unstyled small mb-0">
+                <li>Member since {{ member.createdAt|date('F Y') }}</li>
+                <li><strong>{{ review_count }}</strong> film {{ review_count == 1 ? 'review' : 'reviews' }}</li>
+                <li><strong>{{ director_review_count }}</strong> director {{ director_review_count == 1 ? 'review' : 'reviews' }}</li>
+                {% if show_all_watched %}<li><strong>{{ watched_count }}</strong> watched</li>{% endif %}
+            </ul>
+            {% if member.bio %}<p class="mb-0 mt-1">{{ member.bio }}</p>{% endif %}
+        </div>
+        {% if own_profile %}<a href="{{ path('app_profile_edit') }}" class="btn btn-outline-secondary btn-sm">Edit profile</a>{% endif %}
+    </section>
+
+    {# Toolbar: timeline filter + (own profile) watched-list visibility switch #}
+    <div id="watched" class="timeline-bar">
+        <ul class="nav nav-pills small" aria-label="Show on the timeline">
+            {% for label, f in constant('App\\Service\\ProfileTimeline::FILTERS') %}
+                <li class="nav-item"><a class="nav-link {{ f == filter ? 'active' }}" {{ f == filter ? 'aria-current="page"' }}
+                    href="{{ app.request.attributes.get('_route') == 'app_profile' ? path('app_profile', {show: f}) : path('app_member_show', {id: member.id, show: f}) }}">{{ label }}</a></li>
+            {% endfor %}
+        </ul>
+        {% if own_profile %}
+            <form method="post" action="{{ path('app_profile_watched_visibility') }}" class="watched-visibility" data-controller="autosubmit">
+                <input type="hidden" name="_token" value="{{ csrf_token('watched-visibility') }}">
+                <input type="hidden" name="public" value="0">
+                <div class="form-check form-switch mb-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="watched-public" name="public" value="1"
+                           {{ member.watchedPublic ? 'checked' }} data-action="change->autosubmit#submit" aria-describedby="watched-public-help">
+                    <label class="form-check-label small" for="watched-public">Show films I watched publicly</label>
+                </div>
+                <div id="watched-public-help" class="visually-hidden">Currently {{ member.watchedPublic ? 'public' : 'private' }}. Your reviews are public either way.</div>
+                <noscript><button type="submit" class="btn btn-sm btn-quiet">Save</button></noscript>
+            </form>
+        {% elseif not show_all_watched %}
+            <span class="small text-body-secondary">{{ member.displayName }} keeps their watched list private.</span>
+        {% endif %}
+    </div>
+
+    <section class="timeline" aria-label="Activity timeline">
+        {% set month = null %}
+        {% for entry in entries %}
+            {% set entry_month = entry.date|date('F Y') %}
+            {% if entry_month != month %}
+                {% if month is not null %}</ol>{% endif %}
+                <h2 class="timeline__month">{{ entry_month }}</h2>
+                <ol class="timeline__list list-unstyled">
+                {% set month = entry_month %}
+            {% endif %}
+
+            <li class="tl-entry tl-entry--{{ entry.type|replace({'_': '-'}) }}">
+                <time class="tl-entry__date" datetime="{{ entry.date|date('c') }}"><span class="tl-entry__day">{{ entry.date|date('j') }}</span> {{ entry.date|date('M') }}</time>
+                {% if entry.type == 'film_review' %}
+                    {% set review = entry.item %}
+                    <article class="tl-card" id="review-{{ review.id }}">
+                        <a class="tl-card__thumb" href="{{ path('app_movie_show', {slug: review.movie.slug}) }}" tabindex="-1" aria-hidden="true">{{ include('_partials/_poster.html.twig', {movie: review.movie}) }}</a>
+                        <div class="tl-card__body">
+                            <div class="tl-card__meta"><span class="tl-chip">Film review</span> {{ awd_rating_stars(review.rating, {size: 'sm', show_value: true}) }}</div>
+                            <h3 class="tl-card__title"><a href="{{ path('app_movie_show', {slug: review.movie.slug}) }}#review-{{ review.id }}">{{ review.movie }}</a></h3>
+                            <p class="tl-card__headline">“{{ review.headline }}”</p>
+                            <p class="tl-card__excerpt">{{ review.excerpt(150) }}</p>
+                            {% if review.hidden %}<span class="badge text-bg-warning">Hidden by a moderator</span>{% endif %}
+                            {% if own_profile %}
+                                <div class="tl-card__actions">
+                                    <a class="btn btn-sm btn-quiet" href="{{ path('app_review_edit', {id: review.id}) }}">Edit</a>
+                                    {{ include('_partials/_delete_review_form.html.twig', {action: path('app_review_delete', {id: review.id}), token_id: 'delete-review-' ~ review.id, redirect: app.request.requestUri}) }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% elseif entry.type == 'director_review' %}
+                    {% set review = entry.item %}
+                    <article class="tl-card tl-card--director" id="director-review-{{ review.id }}">
+                        <a class="tl-card__thumb" href="{{ path('app_director_show', {slug: review.director.slug}) }}" tabindex="-1" aria-hidden="true">
+                            {{ include('_partials/_avatar.html.twig', {user: {displayName: review.director.name, avatarFilename: null}, size: 56}) }}
+                        </a>
+                        <div class="tl-card__body">
+                            <div class="tl-card__meta"><span class="tl-chip tl-chip--director"><span aria-hidden="true">🎬</span> Director review</span> {{ awd_rating_stars(review.rating, {size: 'sm', show_value: true}) }}</div>
+                            <h3 class="tl-card__title"><a href="{{ path('app_director_show', {slug: review.director.slug}) }}#director-review-{{ review.id }}">{{ review.director.name }}</a></h3>
+                            <p class="tl-card__headline">“{{ review.headline }}”</p>
+                            <p class="tl-card__excerpt">{{ review.excerpt(150) }}</p>
+                            {% if review.standoutFilm %}<p class="tl-card__excerpt mb-0">Stand-out film: <a href="{{ path('app_movie_show', {slug: review.standoutFilm.slug}) }}">{{ review.standoutFilm }}</a></p>{% endif %}
+                            {% if review.hidden %}<span class="badge text-bg-warning">Hidden by a moderator</span>{% endif %}
+                            {% if own_profile %}
+                                <div class="tl-card__actions">
+                                    <a class="btn btn-sm btn-quiet" href="{{ path('app_director_review_edit', {id: review.id}) }}">Edit</a>
+                                    {{ include('_partials/_delete_review_form.html.twig', {action: path('app_director_review_delete', {id: review.id}), token_id: 'delete-director-review-' ~ review.id, redirect: app.request.requestUri}) }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% else %}
+                    {% set watched = entry.item %}
+                    <div class="tl-card tl-card--watched">
+                        <span class="tl-card__thumb tl-card__thumb--small" aria-hidden="true">{{ include('_partials/_poster.html.twig', {movie: watched.movie}) }}</span>
+                        <p class="mb-0"><span class="tl-chip tl-chip--quiet">Watched</span> <a href="{{ path('app_movie_show', {slug: watched.movie.slug}) }}">{{ watched.movie }}</a>
+                            {% if own_profile %}<a class="small ms-1" href="{{ path('app_review_new', {slug: watched.movie.slug}) }}">Review it<span class="visually-hidden">: {{ watched.movie.title }}</span></a>{% endif %}</p>
+                    </div>
+                {% endif %}
+            </li>
+            {% if loop.last %}</ol>{% endif %}
+        {% else %}
+            <div class="empty-state text-center py-5">
+                {% if own_profile %}
+                    <p class="fs-5 mb-2">Your timeline is empty.</p>
+                    <a href="{{ path('app_review_write') }}" class="btn btn-warning">Write a review</a>
+                {% else %}
+                    <p class="fs-5 mb-0">Nothing to show here yet.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </section>
+    {% if entries.pageCount > 1 %}
+        <nav class="mt-3 d-flex justify-content-center" aria-label="Timeline pages">{{ knp_pagination_render(entries) }}</nav>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,1 @@
+{"resources":[{"@type":"Symfony\\Component\\Config\\Resource\\FileResource","resource":"C:\\Users\\Elven\\Downloads\\MovieReviews\\assets\\controllers\\search_suggest_controller.js"},{"@type":"Symfony\\Component\\Config\\Resource\\FileExistenceResource","resource":"C:\\Users\\Elven\\Downloads\\MovieReviews\\assets\\vendor\\@hotwired\\stimulus\\stimulus.index.js","exists":true}]}

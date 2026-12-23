@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Directors{% endblock %}
+{% block meta_description %}Every director on {{ site_name }}, with member ratings of their work and of their films.{% endblock %}
+
+{% block body %}
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <h1 class="h3 mb-1">Directors</h1>
+            <p class="text-body-secondary small mb-0">
+                {{ directors|length }} film-makers. Members review a director's whole body of work here; film ratings come from the reviews of each film.
+            </p>
+        </div>
+        <form method="get" class="d-flex align-items-center gap-2" data-controller="autosubmit">
+            <label for="director-sort" class="small text-nowrap">Sort by</label>
+            <select id="director-sort" name="sort" class="form-select form-select-sm" data-action="autosubmit#submit">
+                {% for label, value in constant('App\\Service\\DirectorStatistics::SORTS') %}
+                    <option value="{{ value }}" {{ value == sort ? 'selected' }}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <noscript><button class="btn btn-sm btn-secondary">Go</button></noscript>
+        </form>
+    </div>
+
+    {% if sort == 'top' %}
+        <p class="small text-body-secondary">Top rated uses the same Bayesian weighted rating as films, so a director needs several reviews to reach the top. Unreviewed directors are listed last.</p>
+    {% endif %}
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        {% for row in directors %}
+            <div class="col">{{ include('director/_director_card.html.twig', {row: row}) }}</div>
+        {% else %}
+            <p class="text-body-secondary">No directors yet. Add a film and its director appears here.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

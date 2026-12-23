@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-13ffc6d062fc15b2adb7a420edbfe97ea6ea6840ff6f8867c9c6d02e7eae12d6-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:39:"doctrine\dbal\exception\driverexception";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

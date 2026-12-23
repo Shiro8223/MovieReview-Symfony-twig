@@ -1,0 +1,10 @@
+{# One film in the "Write a review" picker; the whole card opens the review form. Params: movie #}
+<article class="pick-card">
+    {{ include('_partials/_poster.html.twig', {movie: movie}) }}
+    <div class="pick-card__body">
+        <h3 class="h6 mb-0 text-truncate">
+            <a class="stretched-link text-reset text-decoration-none" href="{{ path('app_review_new', {slug: movie.slug}) }}">{{ movie.title }}<span class="visually-hidden">: write a review</span></a>
+        </h3>
+        <div class="small text-body-secondary">{{ movie.releaseYear }} &middot; {{ movie.director.name }}</div>
+    </div>
+</article>

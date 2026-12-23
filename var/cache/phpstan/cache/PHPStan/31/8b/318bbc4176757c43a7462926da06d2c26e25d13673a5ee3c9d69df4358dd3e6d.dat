@@ -1,0 +1,68 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v2-28d3595908b5f5a5309d6c5dc467352840715fee83cbeab61d3573264393e6b7-8.4.28-6.75.0.6";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:8:"filename";s:93:"C:/Users/Elven/Downloads/MovieReviews/vendor/composer/../symfony/http-kernel/KernelEvents.php";}}s:9:"namespace";s:28:"Symfony\Component\HttpKernel";s:4:"name";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:9:"shortName";s:12:"KernelEvents";s:11:"isInterface";b:0;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:32;s:10:"docComment";s:120:"/**
+ * Contains all events thrown in the HttpKernel component.
+ *
+ * @author Bernhard Schussek <bschussek@gmail.com>
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:28;s:7:"endLine";i:128;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:0:{}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:9:{s:7:"REQUEST";a:12:{s:18:"declaringClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:21:"implementingClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:4:"name";s:7:"REQUEST";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:16:"'kernel.request'";s:10:"attributes";a:6:{s:9:"startLine";i:39;s:7:"endLine";i:39;s:13:"startTokenPos";i:69;s:12:"startFilePos";i:1205;s:11:"endTokenPos";i:69;s:10:"endFilePos";i:1220;}}s:10:"docComment";s:266:"/**
+ * The REQUEST event occurs at the very beginning of request
+ * dispatching.
+ *
+ * This event allows you to create a response for a request before any
+ * other code in the framework is executed.
+ *
+ * @Event("Symfony\Component\HttpKernel\Event\RequestEvent")
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:39;s:7:"endLine";i:39;s:11:"startColumn";i:5;s:9:"endColumn";i:44;}s:9:"EXCEPTION";a:12:{s:18:"declaringClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:21:"implementingClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:4:"name";s:9:"EXCEPTION";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:18:"'kernel.exception'";s:10:"attributes";a:6:{s:9:"startLine";i:49;s:7:"endLine";i:49;s:13:"startTokenPos";i:82;s:12:"startFilePos";i:1535;s:11:"endTokenPos";i:82;s:10:"endFilePos";i:1552;}}s:10:"docComment";s:249:"/**
+ * The EXCEPTION event occurs when an uncaught exception appears.
+ *
+ * This event allows you to create a response for a thrown exception or
+ * to modify the thrown exception.
+ *
+ * @Event("Symfony\Component\HttpKernel\Event\ExceptionEvent")
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:49;s:7:"endLine";i:49;s:11:"startColumn";i:5;s:9:"endColumn";i:48;}s:10:"CONTROLLER";a:12:{s:18:"declaringClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:21:"implementingClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:4:"name";s:10:"CONTROLLER";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:19:"'kernel.controller'";s:10:"attributes";a:6:{s:9:"startLine";i:60;s:7:"endLine";i:60;s:13:"startTokenPos";i:95;s:12:"startFilePos";i:1869;s:11:"endTokenPos";i:95;s:10:"endFilePos";i:1887;}}s:10:"docComment";s:246:"/**
+ * The CONTROLLER event occurs once a controller was found for
+ * handling a request.
+ *
+ * This event allows you to change the controller that will handle the
+ * request.
+ *
+ * @Event("Symfony\Component\HttpKernel\Event\ControllerEvent")
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:60;s:7:"endLine";i:60;s:11:"startColumn";i:5;s:9:"endColumn";i:50;}s:20:"CONTROLLER_ARGUMENTS";a:12:{s:18:"declaringClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:21:"implementingClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:4:"name";s:20:"CONTROLLER_ARGUMENTS";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:29:"'kernel.controller_arguments'";s:10:"attributes";a:6:{s:9:"startLine";i:70;s:7:"endLine";i:70;s:13:"startTokenPos";i:108;s:12:"startFilePos";i:2228;s:11:"endTokenPos";i:108;s:10:"endFilePos";i:2256;}}s:10:"docComment";s:264:"/**
+ * The CONTROLLER_ARGUMENTS event occurs once controller arguments have been resolved.
+ *
+ * This event allows you to change the arguments that will be passed to
+ * the controller.
+ *
+ * @Event("Symfony\Component\HttpKernel\Event\ControllerArgumentsEvent")
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:70;s:7:"endLine";i:70;s:11:"startColumn";i:5;s:9:"endColumn";i:70;}s:4:"VIEW";a:12:{s:18:"declaringClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:21:"implementingClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:4:"name";s:4:"VIEW";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:13:"'kernel.view'";s:10:"attributes";a:6:{s:9:"startLine";i:81;s:7:"endLine";i:81;s:13:"startTokenPos";i:121;s:12:"startFilePos";i:2575;s:11:"endTokenPos";i:121;s:10:"endFilePos";i:2587;}}s:10:"docComment";s:254:"/**
+ * The VIEW event occurs when the return value of a controller
+ * is not a Response instance.
+ *
+ * This event allows you to create a response for the return value of the
+ * controller.
+ *
+ * @Event("Symfony\Component\HttpKernel\Event\ViewEvent")
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:81;s:7:"endLine";i:81;s:11:"startColumn";i:5;s:9:"endColumn";i:38;}s:8:"RESPONSE";a:12:{s:18:"declaringClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:21:"implementingClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:4:"name";s:8:"RESPONSE";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:17:"'kernel.response'";s:10:"attributes";a:6:{s:9:"startLine";i:92;s:7:"endLine";i:92;s:13:"startTokenPos";i:134;s:12:"startFilePos";i:2902;s:11:"endTokenPos";i:134;s:10:"endFilePos";i:2918;}}s:10:"docComment";s:246:"/**
+ * The RESPONSE event occurs once a response was created for
+ * replying to a request.
+ *
+ * This event allows you to modify or replace the response that will be
+ * replied.
+ *
+ * @Event("Symfony\Component\HttpKernel\Event\ResponseEvent")
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:92;s:7:"endLine";i:92;s:11:"startColumn";i:5;s:9:"endColumn";i:46;}s:14:"FINISH_REQUEST";a:12:{s:18:"declaringClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:21:"implementingClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:4:"name";s:14:"FINISH_REQUEST";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:23:"'kernel.finish_request'";s:10:"attributes";a:6:{s:9:"startLine";i:102;s:7:"endLine";i:102;s:13:"startTokenPos";i:147;s:12:"startFilePos";i:3281;s:11:"endTokenPos";i:147;s:10:"endFilePos";i:3303;}}s:10:"docComment";s:292:"/**
+ * The FINISH_REQUEST event occurs when a response was generated for a request.
+ *
+ * This event allows you to reset the global and environmental state of
+ * the application, when it was changed during the request.
+ *
+ * @Event("Symfony\Component\HttpKernel\Event\FinishRequestEvent")
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:102;s:7:"endLine";i:102;s:11:"startColumn";i:5;s:9:"endColumn";i:58;}s:9:"TERMINATE";a:12:{s:18:"declaringClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:21:"implementingClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:4:"name";s:9:"TERMINATE";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:18:"'kernel.terminate'";s:10:"attributes";a:6:{s:9:"startLine";i:111;s:7:"endLine";i:111;s:13:"startTokenPos";i:160;s:12:"startFilePos";i:3559;s:11:"endTokenPos";i:160;s:10:"endFilePos";i:3576;}}s:10:"docComment";s:194:"/**
+ * The TERMINATE event occurs once a response was sent.
+ *
+ * This event allows you to run expensive post-response jobs.
+ *
+ * @Event("Symfony\Component\HttpKernel\Event\TerminateEvent")
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:111;s:7:"endLine";i:111;s:11:"startColumn";i:5;s:9:"endColumn";i:48;}s:7:"ALIASES";a:12:{s:18:"declaringClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:21:"implementingClassName";s:41:"Symfony\Component\HttpKernel\KernelEvents";s:4:"name";s:7:"ALIASES";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:640:"[\Symfony\Component\HttpKernel\Event\ControllerArgumentsEvent::class => self::CONTROLLER_ARGUMENTS, \Symfony\Component\HttpKernel\Event\ControllerEvent::class => self::CONTROLLER, \Symfony\Component\HttpKernel\Event\ResponseEvent::class => self::RESPONSE, \Symfony\Component\HttpKernel\Event\FinishRequestEvent::class => self::FINISH_REQUEST, \Symfony\Component\HttpKernel\Event\RequestEvent::class => self::REQUEST, \Symfony\Component\HttpKernel\Event\ViewEvent::class => self::VIEW, \Symfony\Component\HttpKernel\Event\ExceptionEvent::class => self::EXCEPTION, \Symfony\Component\HttpKernel\Event\TerminateEvent::class => self::TERMINATE]";s:10:"attributes";a:6:{s:9:"startLine";i:118;s:7:"endLine";i:127;s:13:"startTokenPos";i:173;s:12:"startFilePos";i:3715;s:11:"endTokenPos";i:263;s:10:"endFilePos";i:4137;}}s:10:"docComment";s:87:"/**
+ * Event aliases.
+ *
+ * These aliases can be consumed by RegisterListenersPass.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:118;s:7:"endLine";i:127;s:11:"startColumn";i:5;s:9:"endColumn";i:6;}}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:0:{}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}

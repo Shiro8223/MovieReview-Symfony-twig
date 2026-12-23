@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-ff1d60b56bd5062ddeca880eac14c8d02ed2690ceb216916cef14b6fd2d4abbe-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:44:"doctrine\persistence\abstractmanagerregistry";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

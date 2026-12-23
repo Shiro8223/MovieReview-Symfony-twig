@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-b4b05143fbdbc1b51847cba0f07cf2d4004cb6dae8c870140fc1c4215e50ec64-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:66:"symfony\component\config\definition\builder\variablenodedefinition";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

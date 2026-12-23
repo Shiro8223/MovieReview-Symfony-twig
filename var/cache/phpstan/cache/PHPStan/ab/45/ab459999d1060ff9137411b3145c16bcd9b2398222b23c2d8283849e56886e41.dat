@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-f9488a2847fbc339698d61bdf6787f27a473321cbfeb8fd5835024f6665d8a66-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:50:"symfony\component\httpkernel\bundle\abstractbundle";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

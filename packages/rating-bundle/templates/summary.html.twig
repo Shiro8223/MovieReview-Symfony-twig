@@ -1,0 +1,20 @@
+{#- Rating histogram for an Awd\RatingBundle\Model\RatingSummary -#}
+<div class="awd-summary">
+    {% if summary.isEmpty %}
+        <p class="awd-summary__empty">No ratings yet.</p>
+    {% else %}
+        <ol class="awd-summary__bars" reversed>
+            {% for stars in summary.scale..1 %}
+                {% set pct = summary.percentageFor(stars) %}
+                <li class="awd-summary__row">
+                    <span class="awd-summary__label">{{ stars }}&#9733;</span>
+                    <span class="awd-summary__track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                          aria-valuenow="{{ pct|round }}" aria-label="{{ stars }} star ratings: {{ pct|round }} percent">
+                        <span class="awd-summary__fill" style="width: {{ pct|number_format(1, '.', '') }}%"></span>
+                    </span>
+                    <span class="awd-summary__count">{{ summary.distribution[stars] }}</span>
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+</div>

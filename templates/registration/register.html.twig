@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Join{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="auth-card">
+                <h1 class="h3 mb-1">Join {{ site_name }}</h1>
+                <p class="text-body-secondary">Free, and it takes 30 seconds. Then review anything you've watched.</p>
+                {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+                    {{ form_row(form.email) }}
+                    {{ form_row(form.displayName) }}
+                    {# Live checklist of the password rules (same rules as the server-side constraints). #}
+                    <div data-controller="password-rules">
+                        {{ form_row(form.plainPassword.first, {attr: {
+                            'data-password-rules-target': 'input',
+                            'data-action': 'input->password-rules#check',
+                            'aria-describedby': form.plainPassword.first.vars.id ~ '_help password-rules',
+                        }}) }}
+                        <ul class="pw-rules list-unstyled small" id="password-rules" aria-label="Password requirements">
+                            <li data-password-rules-target="rule" data-test="length"><span class="pw-rules__icon" aria-hidden="true">○</span> At least 9 characters<span class="visually-hidden" data-state> (not met yet)</span></li>
+                            <li data-password-rules-target="rule" data-test="letter"><span class="pw-rules__icon" aria-hidden="true">○</span> A letter (A to Z)<span class="visually-hidden" data-state> (not met yet)</span></li>
+                            <li data-password-rules-target="rule" data-test="digit"><span class="pw-rules__icon" aria-hidden="true">○</span> A number (0 to 9)<span class="visually-hidden" data-state> (not met yet)</span></li>
+                            <li data-password-rules-target="rule" data-test="special"><span class="pw-rules__icon" aria-hidden="true">○</span> A special character, such as ! ? # or @<span class="visually-hidden" data-state> (not met yet)</span></li>
+                        </ul>
+                    </div>
+                    {{ form_row(form.plainPassword.second) }}
+                    {{ form_row(form.agreeTerms, {
+                        label: 'I agree to the <a href="' ~ path('app_terms', {from: 'register'}) ~ '" target="_blank" rel="noopener">Terms and Conditions and Privacy Notice<span class="visually-hidden"> (opens in a new tab)</span></a>, and to write honest reviews',
+                        label_html: true,
+                    }) }}
+                    <button type="submit" class="btn btn-warning w-100">Create account</button>
+                {{ form_end(form) }}
+                <p class="mt-3 mb-0 small text-center">Already a member? <a href="{{ path('app_login') }}">Log in</a></p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

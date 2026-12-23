@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-83e5ae6394789c1e81b95ec9b78d20f4fe5b3e1f4e882be1145a401a1bb1a407-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:30:"doctrine\orm\mapping\preupdate";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

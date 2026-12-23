@@ -1,0 +1,28 @@
+{#-
+    Form theme for Awd\RatingBundle\Form\Type\StarRatingType.
+
+    Radios are emitted in REVERSE order (N..1) and the container uses flex-direction: row-reverse,
+    so they display 1..N left-to-right while the CSS general-sibling selector (~) can colour
+    "this star and every lower star" on :checked / :hover. Pure CSS, keyboard accessible,
+    no JavaScript required.
+-#}
+{% block star_rating_widget %}
+    <div {{ block('widget_container_attributes') }}>
+        <div class="awd-star-input">
+            {%- for child in form|reverse -%}
+                <input type="radio"
+                       id="{{ child.vars.id }}"
+                       name="{{ child.vars.full_name }}"
+                       value="{{ child.vars.value }}"
+                       class="awd-star-input__radio"
+                       {% if child.vars.checked %}checked{% endif %}
+                       {% if child.vars.required %}required{% endif %}
+                       {% if child.vars.disabled %}disabled{% endif %}>
+                <label for="{{ child.vars.id }}" class="awd-star-input__star" title="{{ child.vars.label }}">
+                    <span class="awd-visually-hidden">{{ child.vars.label }}</span>&#9733;
+                </label>
+                {%- do child.setRendered() -%}
+            {%- endfor -%}
+        </div>
+    </div>
+{% endblock %}

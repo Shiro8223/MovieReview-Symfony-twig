@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Access denied{% endblock %}
+
+{% block body %}
+    <div class="text-center py-5">
+        <p class="display-1 fw-bold mb-0">403</p>
+        <h1 class="h3">You don't have permission to do that</h1>
+        <p class="text-body-secondary">You can only edit or delete your own reviews. Moderators and administrators have extra tools.</p>
+        <a class="btn btn-warning" href="{{ path('app_home') }}">Back to the homepage</a>
+    </div>
+{% endblock %}

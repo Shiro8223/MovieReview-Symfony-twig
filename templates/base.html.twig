@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="{% block meta_description %}{{ site_name }}: honest movie reviews from real film fans.{% endblock %}">
+        <title>{% block title %}Movie reviews{% endblock %} | {{ site_name }}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        {# Apply the saved site colour before first paint (avoids a white flash in dark mode). No saved choice = system default. #}
+        <script>
+            (function () {
+                var t = null;
+                try { t = localStorage.getItem('theme') || sessionStorage.getItem('theme'); } catch (e) {}
+                if (t !== 'light' && t !== 'dark') { t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                document.documentElement.setAttribute('data-bs-theme', t);
+            })();
+        </script>
+        {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('bundles/awdrating/rating.css') }}">
+        {% endblock %}
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+        <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+
+        <header>
+            <nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+                <div class="container">
+                    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ path('app_home') }}">
+                        <img class="brand-mark" src="{{ asset('favicon.svg') }}" alt="" width="34" height="34">
+                        <span class="fw-bold">{{ site_name }}</span>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    {% set route = app.current_route ?? '' %}
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item"><a class="nav-link {{ route starts with 'app_movie' ? 'active' }}" href="{{ path('app_movie_index') }}" {{ route == 'app_movie_index' ? 'aria-current="page"' }}>Movies</a></li>
+                            <li class="nav-item"><a class="nav-link {{ route starts with 'app_director' ? 'active' }}" href="{{ path('app_director_index') }}" {{ route == 'app_director_index' ? 'aria-current="page"' }}>Directors</a></li>
+                            {# Latest reviews lives on the home page ("Read all reviews"), not in the main navigation. #}
+                            {# The core action, offered to everyone (visitors are asked to log in first, then come straight back). #}
+                            <li class="nav-item"><a class="nav-link nav-link--cta {{ route in ['app_review_write', 'app_review_new'] ? 'active' }}" href="{{ path('app_review_write') }}" {{ route == 'app_review_write' ? 'aria-current="page"' }}>Write a review</a></li>
+                        </ul>
+
+                        {#
+                            Search with suggestions: focusing the box opens a panel of genre tags (toggle to narrow the
+                            search) and, as you type, matching films, directors and actors from /search/suggest.
+                            ARIA combobox pattern (arrow keys, Enter, Escape). Without JavaScript it is a plain search form.
+                        #}
+                        <form class="nav-search flex-grow-1 mx-lg-4 my-2 my-lg-0" role="search" action="{{ path('app_movie_index') }}" method="get"
+                              data-controller="search-suggest" data-search-suggest-url-value="{{ path('app_search_suggest') }}"
+                              data-action="keydown.esc->search-suggest#close focusout->search-suggest#focusOut">
+                            <label class="visually-hidden" for="nav-search">Search movies, directors and actors</label>
+                            <svg class="nav-search__icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+                            <input id="nav-search" class="nav-search__input" type="search" name="q" placeholder="Search films, directors, actors…"
+                                   value="{{ app.request.query.get('q') }}" autocomplete="off"
+                                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nav-search-panel"
+                                   data-search-suggest-target="input"
+                                   data-action="focus->search-suggest#open input->search-suggest#type keydown->search-suggest#navigate">
+                            <div id="nav-search-panel" class="nav-search__panel" hidden data-search-suggest-target="panel">
+                                <p class="nav-search__label" id="nav-search-tags-label">Narrow by genre</p>
+                                <div class="nav-search__tags" role="group" aria-labelledby="nav-search-tags-label" data-search-suggest-target="tags"></div>
+                                <p class="nav-search__label" id="nav-search-results-label">Suggestions</p>
+                                <ul class="suggest-list" role="listbox" id="nav-search-listbox" aria-labelledby="nav-search-results-label" data-search-suggest-target="list">
+                                    <li class="suggest-list__empty" role="presentation">Start typing a title or a name.</li>
+                                </ul>
+                                <div class="visually-hidden" role="status" aria-live="polite" data-search-suggest-target="status"></div>
+                                <button type="submit" class="btn btn-warning btn-sm w-100 mt-2">Search all movies</button>
+                            </div>
+                        </form>
+
+                        <ul class="navbar-nav align-items-lg-center">
+                            {% if app.user %}
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        {{ include('_partials/_avatar.html.twig', {user: app.user, size: 28}) }}
+                                        <span>{{ app.user.displayName }}</span>
+                                        {% if is_granted('ROLE_ADMIN') %}<span class="badge text-bg-danger">Admin</span>
+                                        {% elseif is_granted('ROLE_MODERATOR') %}<span class="badge text-bg-warning">Mod</span>{% endif %}
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end" data-controller="theme">
+                                        <li><a class="dropdown-item" href="{{ path('app_profile') }}">My reviews</a></li>
+                                        <li><a class="dropdown-item" href="{{ path('app_profile_edit') }}">Edit profile</a></li>
+                                        {% if is_granted('ROLE_MODERATOR') %}
+                                            <li><hr class="dropdown-divider"></li>
+                                            {% set reported_count = moderation_reported_count() %}
+                                            <li><a class="dropdown-item d-flex justify-content-between align-items-center gap-3" href="{{ path('app_moderation_index') }}">Moderation queue
+                                                {% if reported_count %}<span class="badge text-bg-danger">{{ reported_count }}<span class="visually-hidden"> reported reviews</span></span>{% endif %}</a></li>
+                                        {% endif %}
+                                        {% if is_granted('ROLE_ADMIN') %}
+                                            <li><a class="dropdown-item" href="{{ path('app_admin_users') }}">Manage users</a></li>
+                                        {% endif %}
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><h6 class="dropdown-header theme-heading" id="theme-heading">Site colour</h6></li>
+                                        {{ _self.theme_options('dropdown-item theme-option') }}
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" href="{{ logout_path() }}">Log out</a></li>
+                                    </ul>
+                                </li>
+                            {% else %}
+                                {# Visitors get a one-click light/dark toggle; members choose System/Light/Dark in their profile menu. #}
+                                <li class="nav-item">
+                                    <button type="button" class="btn nav-link theme-toggle px-2" data-controller="theme" data-theme-target="toggle"
+                                            data-action="theme#toggle" aria-pressed="false" title="Switch to dark mode">
+                                        <span aria-hidden="true" data-icon>☾</span><span class="visually-hidden">Dark mode</span>
+                                    </button>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('app_login') }}">Log in</a></li>
+                                <li class="nav-item"><a class="btn btn-warning btn-sm ms-lg-2" href="{{ path('app_register') }}">Join free</a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main" class="flex-grow-1" tabindex="-1">
+            {% block hero %}{% endblock %}
+            <div class="container py-4">
+                {{ include('_partials/_flash.html.twig') }}
+                {% block body %}{% endblock %}
+            </div>
+        </main>
+
+        <footer class="site-footer py-4 mt-5">
+            <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small">
+                <span>&copy; {{ 'now'|date('Y') }} {{ site_name }} &middot; Built with Symfony {{ constant('Symfony\\Component\\HttpKernel\\Kernel::VERSION') }}</span>
+                <span>Ratings use a Bayesian weighted average so a single review can't top the charts.</span>
+                <span><a href="{{ path('app_terms') }}">Terms &amp; privacy</a></span>
+            </div>
+        </footer>
+
+        {#
+            Cookie notice. Shown until the visitor chooses; "Essential only" is as easy as "Accept all" (ICO guidance).
+            Works without JavaScript (POST /cookies/consent); cookie_consent_controller.js does it in place.
+        #}
+        {% if app.request.cookies.get('cc_consent') is null %}
+            <form class="cookie-banner" method="post" action="{{ path('app_cookie_consent') }}" aria-labelledby="cookie-banner-title"
+                  data-controller="cookie-consent" data-action="submit->cookie-consent#choose">
+                <div class="container cookie-banner__inner">
+                    <div>
+                        <h2 id="cookie-banner-title" class="h6 mb-1">Cookies on {{ site_name }}</h2>
+                        <p class="small mb-0">We use essential cookies to keep you signed in and secure. With your permission we also remember your site colour on this device.
+                            <a href="{{ path('app_terms') }}#cookies">How we use cookies</a></p>
+                    </div>
+                    <input type="hidden" name="redirect" value="{{ app.request.requestUri }}">
+                    <div class="cookie-banner__actions">
+                        <button type="submit" name="choice" value="essential" class="btn btn-light">Essential only</button>
+                        <button type="submit" name="choice" value="all" class="btn btn-warning">Accept all</button>
+                    </div>
+                </div>
+            </form>
+        {% endif %}
+    </body>
+</html>
+
+{% macro theme_options(class) %}
+    {% for mode, label in {system: 'System default', light: 'Light', dark: 'Dark'} %}
+        <li><button type="button" class="{{ class }}" role="menuitemradio" aria-checked="false"
+                    data-theme-target="option" data-action="theme#choose" data-theme-mode-param="{{ mode }}">
+            <span>{{ label }}</span><span class="theme-option__check" aria-hidden="true">✓</span>
+        </button></li>
+    {% endfor %}
+{% endmacro %}

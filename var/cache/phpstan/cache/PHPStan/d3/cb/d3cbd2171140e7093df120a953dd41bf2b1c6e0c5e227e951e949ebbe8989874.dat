@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-0b1c6fe2840825bea64a15b3cb7ba19bfb2b7d70e924bbd81e8c65dc7d2b6297-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:38:"doctrine\orm\unexpectedresultexception";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

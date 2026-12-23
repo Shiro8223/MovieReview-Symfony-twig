@@ -1,0 +1,3 @@
+<?php //a4100145caa75dce60cde6471e79f8c3
+
+return [PHP_INT_MAX, 'fonts/ibm-plex-mono-latin-600-normal.woff2'];

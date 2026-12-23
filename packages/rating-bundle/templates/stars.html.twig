@@ -1,0 +1,7 @@
+{#- Read-only star display. Stars are decorative (aria-hidden); the wrapper carries the accessible text. -#}
+<span class="awd-stars awd-stars--{{ size }}" role="img" aria-label="Rated {{ value|number_format(1) }} out of {{ scale }}">
+    {%- for type in stars -%}
+        <span class="awd-star awd-star--{{ type }}" aria-hidden="true">&#9733;</span>
+    {%- endfor -%}
+    {%- if show_value %}<span class="awd-stars__value">{{ value|number_format(1) }}</span>{% endif -%}
+</span>

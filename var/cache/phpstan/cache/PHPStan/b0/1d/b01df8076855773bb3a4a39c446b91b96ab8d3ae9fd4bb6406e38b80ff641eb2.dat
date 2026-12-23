@@ -1,0 +1,42 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v2-34ac2fa68ff16f196a0a3b4bac754f3a7e535605bd7247922a2f6f4f818cfb23-8.4.28-6.75.0.6";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:8:"filename";s:101:"C:/Users/Elven/Downloads/MovieReviews/vendor/composer/../symfony/security-core/User/UserInterface.php";}}s:9:"namespace";s:36:"Symfony\Component\Security\Core\User";s:4:"name";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:9:"shortName";s:13:"UserInterface";s:11:"isInterface";b:1;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:0;s:10:"docComment";s:765:"/**
+ * Represents the interface that all user classes must implement.
+ *
+ * This interface is useful because the authentication layer can deal with
+ * the object through its lifecycle, assigning roles and so on.
+ *
+ * Regardless of how your users are loaded or where they come from (a database,
+ * configuration, web service, etc.), you will have a class that implements
+ * this interface. Objects that implement this interface are created and
+ * loaded by different objects that implement UserProviderInterface.
+ *
+ * The __serialize/__unserialize() magic methods can be implemented on the user
+ * class to prevent sensitive credentials from being put in the session storage.
+ *
+ * @see UserProviderInterface
+ *
+ * @author Fabien Potencier <fabien@symfony.com>
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:32;s:7:"endLine";i:66;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:0:{}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:0:{}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:3:{s:8:"getRoles";a:20:{s:4:"name";s:8:"getRoles";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"array";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:317:"/**
+ * Returns the roles granted to the user.
+ *
+ *     public function getRoles()
+ *     {
+ *         return ['ROLE_USER'];
+ *     }
+ *
+ * Alternatively, the roles might be stored in a ``roles`` property,
+ * and populated in any number of different ways when the user object
+ * is created.
+ *
+ * @return string[]
+ */";s:9:"startLine";i:48;s:7:"endLine";i:48;s:11:"startColumn";i:5;s:9:"endColumn";i:38;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:36:"Symfony\Component\Security\Core\User";s:18:"declaringClassName";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:21:"implementingClassName";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:16:"currentClassName";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:9:"aliasName";N;}s:16:"eraseCredentials";a:20:{s:4:"name";s:16:"eraseCredentials";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:4:"void";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:272:"/**
+ * Removes sensitive data from the user.
+ *
+ * This is important if, at any given point, sensitive information like
+ * the plain-text password is stored on this object.
+ *
+ * @deprecated since Symfony 7.3, erase credentials using the "__serialize()" method instead
+ */";s:9:"startLine";i:58;s:7:"endLine";i:58;s:11:"startColumn";i:5;s:9:"endColumn";i:45;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:36:"Symfony\Component\Security\Core\User";s:18:"declaringClassName";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:21:"implementingClassName";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:16:"currentClassName";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:9:"aliasName";N;}s:17:"getUserIdentifier";a:20:{s:4:"name";s:17:"getUserIdentifier";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:112:"/**
+ * Returns the identifier for this user (e.g. username or email address).
+ *
+ * @return non-empty-string
+ */";s:9:"startLine";i:65;s:7:"endLine";i:65;s:11:"startColumn";i:5;s:9:"endColumn";i:48;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:36:"Symfony\Component\Security\Core\User";s:18:"declaringClassName";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:21:"implementingClassName";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:16:"currentClassName";s:50:"Symfony\Component\Security\Core\User\UserInterface";s:9:"aliasName";N;}}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}

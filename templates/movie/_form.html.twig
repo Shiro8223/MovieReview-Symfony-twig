@@ -1,0 +1,28 @@
+{# Shared by new.html.twig and edit.html.twig. Params: form, people, movie (optional), button_label #}
+{{ form_start(form, {attr: {novalidate: 'novalidate', 'data-controller': 'image-preview'}}) }}
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="row g-3">
+                <div class="col-md-8">{{ form_row(form.title) }}</div>
+                <div class="col-md-4">{{ form_row(form.releaseYear) }}</div>
+                <div class="col-md-8">{{ form_row(form.director) }}</div>
+                <div class="col-md-4">{{ form_row(form.runningTime) }}</div>
+            </div>
+            {{ form_row(form.cast) }}
+            <div class="genre-grid">{{ form_row(form.genres) }}</div>
+            {{ form_row(form.synopsis) }}
+        </div>
+        <div class="col-md-4">
+            <div class="poster-preview mb-2">
+                <img data-image-preview-target="output" alt="Poster preview" class="poster {{ movie is defined and movie.posterFilename ? '' : 'd-none' }}"
+                     src="{{ movie is defined and movie.posterFilename ? upload_url(movie.posterFilename) : '' }}">
+            </div>
+            {{ form_row(form.posterFile) }}
+        </div>
+    </div>
+    {{ include('_partials/_people_datalist.html.twig') }}
+    <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-warning px-4">{{ button_label }}</button>
+        <a href="{{ movie is defined ? path('app_movie_show', {slug: movie.slug}) : path('app_movie_index') }}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+{{ form_end(form) }}

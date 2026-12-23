@@ -1,0 +1,25 @@
+{# One director in a grid. Params: row (from DirectorStatistics::directory()) #}
+{% set director = row.person %}
+<article class="director-card">
+    {{ include('_partials/_avatar.html.twig', {user: {displayName: director.name, avatarFilename: null}, size: 52}) }}
+    <div class="flex-grow-1 min-w-0">
+        <h3 class="h6 mb-1">
+            <a href="{{ path('app_director_show', {slug: director.slug}) }}" class="director-card__name stretched-link">{{ director.name }}</a>
+        </h3>
+        <div class="small text-body-secondary">
+            {{ row.films }} {{ row.films == 1 ? 'film' : 'films' }}
+            {% if row.filmAverage is not null %}&middot; films avg {{ row.filmAverage|number_format(1) }}★{% endif %}
+        </div>
+        <div class="d-flex align-items-center gap-1 small mt-1">
+            {% if row.reviewCount > 0 %}
+                {{ awd_rating_stars(row.reviewAverage, {size: 'sm'}) }}
+                <span class="text-body-secondary">{{ row.reviewAverage|number_format(1) }} &middot; {{ row.reviewCount }} {{ row.reviewCount == 1 ? 'director review' : 'director reviews' }}</span>
+            {% else %}
+                <span class="text-body-secondary">No director reviews yet</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="director-strip d-none d-sm-flex" aria-hidden="true">
+        {% for movie in director.directedMovies|slice(0, 3) %}{{ include('_partials/_poster.html.twig', {movie: movie}) }}{% endfor %}
+    </div>
+</article>

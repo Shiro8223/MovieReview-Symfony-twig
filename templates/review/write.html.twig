@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Write a review{% endblock %}
+
+{% block body %}
+    <div class="results-bar mb-3">
+        <div>
+            <h1 class="h3 mb-1">Write a review</h1>
+            <p class="text-body-secondary mb-0">Pick a film you've seen. Films you've already reviewed are left out.</p>
+        </div>
+        <form method="get" class="d-flex gap-2" role="search">
+            <label class="visually-hidden" for="write-q">Find a film to review</label>
+            <input id="write-q" type="search" name="q" class="form-control" value="{{ q }}" placeholder="Title, director or actor">
+            <button type="submit" class="btn btn-warning">Find</button>
+        </form>
+    </div>
+
+    {% if watched_unreviewed %}
+        <section class="mb-4" aria-labelledby="watched-unreviewed-heading">
+            <h2 id="watched-unreviewed-heading" class="h5">Watched but not reviewed yet</h2>
+            <div class="row row-cols-2 row-cols-md-4 row-cols-xl-6 g-3">
+                {% for movie in watched_unreviewed %}
+                    <div class="col">{{ include('review/_pick_card.html.twig', {movie: movie}) }}</div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <section aria-labelledby="pick-heading">
+        <div class="results-bar mb-3">
+            <h2 id="pick-heading" class="h5 mb-0">{{ q ? 'Films matching "' ~ q ~ '"' : 'All films you haven\'t reviewed' }} <span class="text-body-secondary fw-normal small">({{ films.totalItemCount }})</span></h2>
+            <nav aria-label="Film pages (top)">{{ knp_pagination_render(films) }}</nav>
+        </div>
+        <div class="row row-cols-2 row-cols-md-4 row-cols-xl-6 g-3">
+            <div class="col">{{ include('_partials/_add_movie_card.html.twig', {title: q}) }}</div>
+            {% for movie in films %}
+                <div class="col">{{ include('review/_pick_card.html.twig', {movie: movie}) }}</div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

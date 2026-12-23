@@ -1,0 +1,48 @@
+/* awd/rating-bundle: styles for stars, star input and histogram.
+   Installed to public/bundles/awdrating/ by `bin/console assets:install`.
+   Colours are CSS custom properties so host apps can theme them. */
+:root {
+    --awd-star-on: #f5b301;
+    --awd-star-off: #c9ccd1;
+    --awd-bar-track: rgba(127, 127, 127, .18);
+    --awd-bar-fill: #f5b301;
+}
+
+/* ---------- read-only stars ---------- */
+.awd-stars { display: inline-flex; align-items: center; gap: .05em; line-height: 1; white-space: nowrap; }
+.awd-stars--sm { font-size: .9rem; }
+.awd-stars--md { font-size: 1.15rem; }
+.awd-stars--lg { font-size: 1.8rem; }
+.awd-star--full { color: var(--awd-star-on); }
+.awd-star--empty { color: var(--awd-star-off); }
+.awd-star--half {
+    background: linear-gradient(90deg, var(--awd-star-on) 50%, var(--awd-star-off) 50%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.awd-stars__value { margin-left: .4em; font-size: .85em; font-weight: 600; }
+
+/* ---------- interactive star input ---------- */
+.awd-star-input { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: .1em; }
+.awd-star-input__radio { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.awd-star-input__star {
+    font-size: 2rem; line-height: 1; cursor: pointer; color: var(--awd-star-off);
+    transition: color .12s ease-in-out, transform .12s ease-in-out;
+}
+.awd-star-input__radio:checked ~ .awd-star-input__star,
+.awd-star-input__star:hover,
+.awd-star-input__star:hover ~ .awd-star-input__star { color: var(--awd-star-on); }
+.awd-star-input__star:hover { transform: scale(1.15); }
+.awd-star-input__radio:focus-visible + .awd-star-input__star { outline: 2px solid currentColor; outline-offset: 2px; border-radius: var(--awd-radius, 4px); }
+
+.awd-visually-hidden {
+    position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important;
+    margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* ---------- histogram ---------- */
+.awd-summary__bars { list-style: none; padding: 0; margin: 0; }
+.awd-summary__row { display: grid; grid-template-columns: 2.5em 1fr 2.5em; align-items: center; gap: .5em; margin: .2em 0; font-size: .9rem; }
+.awd-summary__track { display: block; height: .6em; border-radius: var(--awd-radius, 1em); background: var(--awd-bar-track); overflow: hidden; }
+.awd-summary__fill { display: block; height: 100%; background: var(--awd-bar-fill); border-radius: var(--awd-radius, 1em); }
+.awd-summary__count { text-align: right; opacity: .75; }
+.awd-summary__empty { opacity: .7; margin: 0; }

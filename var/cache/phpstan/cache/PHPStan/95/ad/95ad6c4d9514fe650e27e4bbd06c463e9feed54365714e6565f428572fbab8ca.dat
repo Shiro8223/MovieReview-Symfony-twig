@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-0ce688e806939693a3ffe5deb2c030e29812635d910544ca5c1232d48c5b8178-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:76:"doctrine\orm\tools\console\command\debug\debugentitylistenersdoctrinecommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

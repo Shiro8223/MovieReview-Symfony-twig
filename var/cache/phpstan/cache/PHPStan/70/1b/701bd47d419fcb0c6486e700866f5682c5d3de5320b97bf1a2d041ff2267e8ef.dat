@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-dde2959d9b75cd563f99083f1956ef5c2066d1cb5dc563a3a4aed36746b6936e-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:64:"symfony\component\passwordhasher\command\userpasswordhashcommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

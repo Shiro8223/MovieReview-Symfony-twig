@@ -1,0 +1,177 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ criteria.q ? 'Search: ' ~ criteria.q : 'Browse movies' }}{% endblock %}
+
+{% block body %}
+    {% set genre_counts = {} %}
+    {% for g in facets.genres %}{% set genre_counts = genre_counts|merge({(g.slug): g.count}) %}{% endfor %}
+    {% set query = app.request.query.all %}
+    {% set rt = criteria.runtimeBounds %}
+    {% set rt_step = constant('App\\Search\\MovieSearchCriteria::RUNTIME_STEP') %}
+    {% set rt_top = constant('App\\Search\\MovieSearchCriteria::RUNTIME_SLIDER_MAX') %}
+    {% set rt_min = rt ? rt[0] : 0 %}
+    {% set rt_max = rt ? (rt[1] ?? rt_top) : 0 %}
+
+    <div class="row g-4">
+        {# ---------------- filter panel ---------------- #}
+        <aside class="col-lg-3" aria-labelledby="filters-heading">
+            {{ form_start(form, {attr: {class: 'facets', 'data-controller': 'autosubmit', id: 'search-form'}}) }}
+                {# Header stays visible while the panel scrolls, so Apply is always one click away. #}
+                <div class="facets__head">
+                    <h2 id="filters-heading" class="h6 mb-0">Filters</h2>
+                    <div class="d-flex gap-2">
+                        {% if criteria.hasFilters %}
+                            <a href="{{ path('app_movie_index') }}" class="btn btn-sm btn-quiet">Clear all</a>
+                        {% endif %}
+                        <button type="submit" class="btn btn-sm btn-warning">Apply filters</button>
+                    </div>
+                </div>
+
+                {{ form_row(form.q) }}
+
+                <fieldset class="facet">
+                    <legend class="facet__title">Average rating</legend>
+                    <div class="facet-stars" data-action="change->autosubmit#submit">{{ form_widget(form.rating) }}</div>
+                    <p class="small mb-0 facet-note" id="rating-status">
+                        {% if criteria.rating %}
+                            <strong>{{ criteria.rating == 5 ? '5 stars only' : criteria.rating ~ ' stars and up' }}</strong>
+                            &middot; {{ facets.ratings[criteria.rating] ?? 0 }} films
+                            &middot; <a href="{{ path('app_movie_index', query|filter((v, k) => k != 'rating' and k != 'page')) }}">clear</a>
+                        {% else %}
+                            Any rating. Click a star to filter.
+                        {% endif %}
+                    </p>
+                </fieldset>
+
+                {#
+                    Running time: two range inputs on one track. They start together at 0 (= no filter) with the
+                    RIGHT handle on top, so the first drag sets the longest running time; the left handle then sets
+                    the shortest. range_slider_controller.js shades the chosen band; without JS both inputs still work.
+                #}
+                <fieldset class="facet" data-controller="range-slider"
+                          data-range-slider-max-value="{{ rt_top }}" data-range-slider-step-value="{{ rt_step }}">
+                    <legend class="facet__title">Running time</legend>
+                    {% set max_band = max(facets.runtimes|merge([1])) %}
+                    <div class="rt-histogram" aria-hidden="true">
+                        {% for start, n in facets.runtimes %}
+                            <span class="rt-histogram__bar {{ rt and start + rt_step > rt_min and start < rt_max ? 'is-in' }}"
+                                  data-range-slider-target="bar" data-start="{{ start }}" style="height: {{ max(8, (n / max_band * 100)|round) }}%"
+                                  title="{{ n }} films"></span>
+                        {% endfor %}
+                    </div>
+                    <div class="dual-range" data-range-slider-target="track"
+                         style="--lo: {{ (rt_min / rt_top * 100)|round(2) }}%; --hi: {{ (rt_max / rt_top * 100)|round(2) }}%">
+                        <div class="dual-range__track"><div class="dual-range__fill"></div></div>
+                        <label class="visually-hidden" for="rtmin">Shortest running time</label>
+                        <input type="range" id="rtmin" name="rtmin" class="dual-range__input dual-range__input--min"
+                               min="0" max="{{ rt_top }}" step="{{ rt_step }}" value="{{ rt_min }}"
+                               data-range-slider-target="min" data-action="input->range-slider#update change->autosubmit#submit">
+                        <label class="visually-hidden" for="rtmax">Longest running time</label>
+                        <input type="range" id="rtmax" name="rtmax" class="dual-range__input dual-range__input--max"
+                               min="0" max="{{ rt_top }}" step="{{ rt_step }}" value="{{ rt_max }}"
+                               data-range-slider-target="max" data-action="input->range-slider#update change->autosubmit#submit">
+                    </div>
+                    <div class="dual-range__scale" aria-hidden="true"><span>0</span><span>1h</span><span>2h</span><span>3h</span><span>4h+</span></div>
+                    <output class="small facet-note d-block" for="rtmin rtmax" data-range-slider-target="output">{{ criteria.runtimeLabel ?? 'Any length. Drag the right handle first.' }}</output>
+                    {% do form.rtmin.setRendered() %}{% do form.rtmax.setRendered() %}
+                </fieldset>
+
+                {#
+                    Genres are compact inline toggle pills, drawn as [Genre|count]. Each pill is still a real
+                    checkbox (visually hidden, keyboard focusable) followed by its <label>, so the form submits
+                    exactly as before and works without JavaScript or CSS. Selected pills also show a tick, so
+                    the state never depends on colour alone.
+                #}
+                {#
+                    Genres drill down: tick one and only the genres that also occur in those films stay on offer,
+                    each counting the films that carry both (e.g. Drama, then War|2). Selected pills come first.
+                #}
+                {% set any_genre = criteria.genres|length > 0 %}
+                <fieldset class="facet">
+                    <legend class="facet__title">Genre</legend>
+                    {% if any_genre %}<p class="small facet-note mt-0 mb-2" id="genre-help">Showing genres that also appear in these films. Tick another to narrow down.</p>{% endif %}
+                    <div class="gpills" {{ any_genre ? 'aria-describedby="genre-help"' }}>
+                        {% for pass in ['selected', 'others'] %}
+                            {% for child in form.genres %}
+                                {% set count = genre_counts[child.vars.value] ?? 0 %}
+                                {% if (pass == 'selected') == child.vars.checked and (child.vars.checked or count > 0) %}
+                                    <div class="gpill">
+                                        <input type="checkbox" class="gpill__input" id="{{ child.vars.id }}" name="{{ child.vars.full_name }}"
+                                               value="{{ child.vars.value }}" {{ child.vars.checked ? 'checked' }} data-action="autosubmit#submit">
+                                        <label class="gpill__label" for="{{ child.vars.id }}">
+                                            <span class="gpill__name">{{ child.vars.label }}</span><span class="gpill__count">{{ count }}<span class="visually-hidden"> films</span></span>
+                                        </label>
+                                    </div>
+                                {% endif %}
+                                {% do child.setRendered() %}
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                    {% do form.genres.setRendered() %}
+                </fieldset>
+
+                <fieldset class="facet">
+                    <legend class="facet__title">Decade</legend>
+                    <label class="visually-hidden" for="{{ form.decade.vars.id }}">Decade</label>
+                    {{ form_widget(form.decade, {attr: {'data-action': 'autosubmit#submit'}}) }}
+                    {% if facets.decades %}
+                        <div class="decade-bars mt-2" aria-hidden="true">
+                            {% set max_decade = max(facets.decades) %}
+                            {% for decade, n in facets.decades %}
+                                <div class="decade-bars__row"><span>{{ decade }}s</span>
+                                    <span class="decade-bars__bar" style="width: {{ (n / max_decade * 100)|round }}%"></span><span>{{ n }}</span></div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </fieldset>
+
+                {{ form_row(form.sort, {attr: {'data-action': 'autosubmit#submit'}}) }}
+            {{ form_end(form) }}
+        </aside>
+
+        {# ---------------- results ---------------- #}
+        <section class="col-lg-9" aria-labelledby="results-heading">
+            <div class="results-bar mb-3">
+                <div>
+                    <h1 id="results-heading" class="h3 mb-0">
+                        {% if criteria.q %}Results for "{{ criteria.q }}"{% else %}Browse movies{% endif %}
+                    </h1>
+                    <span class="text-body-secondary small" role="status">{{ movies.totalItemCount }} {{ movies.totalItemCount == 1 ? 'film' : 'films' }} found</span>
+                </div>
+                <nav aria-label="Results pages">{{ knp_pagination_render(movies) }}</nav>
+            </div>
+
+            {% if criteria.hasFilters %}
+                <ul class="active-filters list-unstyled mb-3 d-flex flex-wrap gap-2" aria-label="Active filters">
+                    {% if criteria.q %}<li class="chip">"{{ criteria.q }}"</li>{% endif %}
+                    {% for genre in criteria.genres %}<li class="chip">{{ genre.name }}</li>{% endfor %}
+                    {% if criteria.rating %}<li class="chip">{{ criteria.rating }}★{{ criteria.rating < 5 ? ' and up' }}</li>{% endif %}
+                    {% if criteria.runtimeLabel %}<li class="chip">{{ criteria.runtimeLabel }}</li>{% endif %}
+                    {% if criteria.decade %}<li class="chip">{{ criteria.decade }}s</li>{% endif %}
+                </ul>
+            {% endif %}
+
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+                {# First tile on every page: a blank "Add a movie" card (visitors are asked to log in first).
+                   With 11 films per page that makes exactly three rows of four. #}
+                <div class="col">{{ include('_partials/_add_movie_card.html.twig', {title: criteria.q}) }}</div>
+                {% for movie in movies %}
+                    <div class="col">{{ include('_partials/_movie_card.html.twig') }}</div>
+                {% endfor %}
+            </div>
+
+            {% if movies.totalItemCount == 0 %}
+                <div class="empty-state text-center py-5">
+                    <p class="fs-5 mb-2">No films match those filters.</p>
+                    {% if criteria.q and is_granted('ROLE_USER') %}
+                        <p class="mb-3">Is "{{ criteria.q }}" missing from {{ site_name }}?</p>
+                        <a href="{{ path('app_movie_new', {title: criteria.q}) }}" class="btn btn-warning">Add "{{ criteria.q }}"</a>
+                    {% elseif criteria.q %}
+                        <p><a href="{{ path('app_login') }}">Log in</a> to add a missing film.</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+        </section>
+    </div>
+{% endblock %}

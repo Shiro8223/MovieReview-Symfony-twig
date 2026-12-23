@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Terms and privacy{% endblock %}
+{% block meta_description %}{{ site_name }} terms and conditions and privacy notice.{% endblock %}
+
+{% block body %}
+    <article class="legal" aria-labelledby="terms-heading">
+        {% if from_register %}
+            <p><a class="btn btn-warning" href="{{ path('app_register') }}"><span aria-hidden="true">←</span> Back to create your account</a></p>
+        {% endif %}
+
+        <h1 id="terms-heading" class="h2">Terms and conditions &amp; privacy notice</h1>
+        <p class="text-body-secondary">Version {{ version }}. This is a placeholder written for a university project. It follows the structure UK GDPR requires, but it is not legal advice and {{ site_name }} is not a real company.</p>
+
+        <nav aria-label="On this page">
+            <ol class="small">
+                <li><a href="#terms">Using {{ site_name }}</a></li>
+                <li><a href="#content">Your reviews</a></li>
+                <li><a href="#privacy">Your personal data</a></li>
+                <li><a href="#rights">Your rights</a></li>
+                <li><a href="#cookies">Cookies and storage</a></li>
+                <li><a href="#contact">Contact and complaints</a></li>
+            </ol>
+        </nav>
+
+        <h2 id="terms">1. Using {{ site_name }}</h2>
+        <p>You must be at least 13 to create an account. Keep your password private; you are responsible for activity on your account. We may suspend accounts that post spam, abuse or illegal content.</p>
+
+        <h2 id="content">2. Your reviews</h2>
+        <p>You keep the rights to what you write. By posting, you allow us to show it on {{ site_name }} until you delete it. Reviews must be honest and about the film or director, not attacks on people. Moderators may hide content that breaks these rules; hidden reviews stay visible to you with the reason.</p>
+
+        <h2 id="privacy">3. Your personal data</h2>
+        <p><strong>Who we are.</strong> The data controller is the (fictional) {{ site_name }} project team.</p>
+        <p><strong>What we collect and why.</strong></p>
+        <ul>
+            <li>Email address, display name and a hashed password: to run your account (lawful basis: <em>contract</em>, UK GDPR Art. 6(1)(b)).</li>
+            <li>Reviews, ratings, reactions, director reviews and an optional avatar and bio: to provide the service you asked for (<em>contract</em>).</li>
+            <li>Moderation notes and failed-login counts: to keep the community safe and secure (<em>legitimate interests</em>, Art. 6(1)(f)).</li>
+        </ul>
+        <p>We do not sell your data, use it for advertising or send it outside the service. We collect no special-category data. <strong>Retention:</strong> account data is kept while your account exists and deleted within 30 days of closing it; anonymous security logs are kept for up to 90 days.</p>
+
+        <h2 id="rights">4. Your rights</h2>
+        <p>You can ask to <strong>access</strong>, <strong>correct</strong>, <strong>delete</strong> or <strong>export</strong> your data, and to <strong>restrict</strong> or <strong>object to</strong> how we use it. You can edit your profile and delete your reviews yourself at any time. We answer requests within one month.</p>
+
+        <h2 id="cookies">5. Cookies and storage</h2>
+        <p><strong>Essential (always on):</strong> a session cookie that keeps you logged in and protects forms, a "remember me" cookie only if you tick that box, and <span class="font-mono">cc_consent</span>, which remembers your cookie choice for 180 days.</p>
+        <p><strong>Preferences (only if you choose "Accept all"):</strong> your site colour is remembered on this device in local storage. With "Essential only" it lasts until you close the browser. Neither is ever sent to us.</p>
+        <p>There are no analytics or advertising cookies. You can change your mind at any time:</p>
+        <form method="post" action="{{ path('app_cookie_consent') }}" class="mb-3">
+            <input type="hidden" name="redirect" value="{{ path('app_terms') }}#cookies">
+            <button type="submit" name="choice" value="reset" class="btn btn-quiet">Change my cookie choice</button>
+        </form>
+
+        <h2 id="contact">6. Contact and complaints</h2>
+        <p>Contact the (fictional) data protection lead at <span class="font-mono">privacy@cinecritique.test</span>. If you are unhappy with our answer you can complain to the Information Commissioner's Office (ico.org.uk).</p>
+
+        <p class="mt-4">
+            {% if from_register %}
+                <a href="{{ path('app_register') }}"><span aria-hidden="true">←</span> Back to create your account</a>
+            {% else %}
+                <a href="{{ path('app_home') }}"><span aria-hidden="true">←</span> Back to {{ site_name }}</a>
+            {% endif %}
+        </p>
+    </article>
+{% endblock %}

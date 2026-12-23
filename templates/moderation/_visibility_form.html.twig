@@ -1,0 +1,20 @@
+{#
+    Hide/restore any kind of review. Params:
+      review     Review or DirectorReview
+      action     form URL (defaults to the movie-review route)
+      token_id   CSRF token id (defaults to the movie-review id)
+#}
+{% set action = action|default(path('app_moderation_visibility', {id: review.id})) %}
+{% set token_id = token_id|default('moderate-' ~ review.id) %}
+{% set field_id = 'note-' ~ token_id %}
+<form method="post" action="{{ action }}" class="d-inline-flex gap-1">
+    <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+    <input type="hidden" name="redirect" value="{{ app.request.requestUri }}">
+    {% if review.hidden %}
+        <button type="submit" class="btn btn-sm btn-outline-info">Restore</button>
+    {% else %}
+        <label class="visually-hidden" for="{{ field_id }}">Reason for hiding</label>
+        <input id="{{ field_id }}" type="text" name="note" maxlength="255" class="form-control form-control-sm" placeholder="Reason (optional)">
+        <button type="submit" class="btn btn-sm btn-outline-warning text-nowrap">Hide</button>
+    {% endif %}
+</form>

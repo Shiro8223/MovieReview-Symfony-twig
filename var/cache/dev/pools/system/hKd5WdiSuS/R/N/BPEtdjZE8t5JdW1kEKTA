@@ -1,0 +1,3 @@
+<?php //761a5667efaa91fa8171b0e778ffe1b4
+
+return [PHP_INT_MAX, 'controllers/search_suggest_controller.js'];

@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-b0cb5bc283b40bc10f0ba177d8ebd63b98ad03d7112f6ecf9b465abcbb2a6af2-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:43:"symfony\component\form\command\debugcommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

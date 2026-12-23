@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-b09bb2fa661a3a0a3a4744801445df7dd0020aa02b66633fd8931fbcd1850e0b-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:75:"symfony\component\dependencyinjection\loader\configurator\traits\classtrait";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

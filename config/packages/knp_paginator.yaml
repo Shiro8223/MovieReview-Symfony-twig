@@ -1,0 +1,11 @@
+knp_paginator:
+    page_range: 5
+    default_options:
+        page_name: page
+        sort_field_name: sort_by     # avoid clashing with our own "sort" search parameter
+        sort_direction_name: direction
+        distinct: true
+        page_out_of_range: fix       # ?page=999 shows the last page instead of an empty one
+    template:
+        pagination: '@KnpPaginator/Pagination/bootstrap_v5_pagination.html.twig'
+        sortable: '@KnpPaginator/Pagination/bootstrap_v5_fa_sortable_link.html.twig'

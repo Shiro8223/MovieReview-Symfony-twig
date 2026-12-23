@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-e6573f0e34066894dbf21257155c7c43ce24f978daa3100b652ee5a1b052d664-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:54:"symfony\component\translation\command\xlifflintcommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

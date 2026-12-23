@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-3a162bf99be2df4f5090813cdc12a17fa91b91e581ba5d2a8e7889f55bf1fc8d-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:51:"symfony\component\validator\constraints\divisibleby";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

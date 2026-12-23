@@ -1,0 +1,16 @@
+{# Params: form, movie, button_label #}
+<div class="row g-4">
+    <div class="col-md-3 d-none d-md-block">{{ include('_partials/_poster.html.twig', {movie: movie}) }}</div>
+    <div class="col-md-9">
+        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            {{ form_row(form.rating) }}
+            {{ form_row(form.headline) }}
+            {{ form_row(form.body) }}
+            {{ form_row(form.containsSpoilers) }}
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-warning px-4">{{ button_label }}</button>
+                <a href="{{ path('app_movie_show', {slug: movie.slug}) }}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>

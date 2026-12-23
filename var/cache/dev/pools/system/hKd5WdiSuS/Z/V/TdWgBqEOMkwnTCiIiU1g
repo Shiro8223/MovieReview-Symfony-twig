@@ -1,0 +1,3 @@
+<?php //8bcab92f4da6a8a3b03e4d50214ea322
+
+return [PHP_INT_MAX, 'bundles/awdrating/rating.css'];

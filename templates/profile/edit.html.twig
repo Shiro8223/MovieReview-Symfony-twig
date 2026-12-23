@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit profile{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center"><div class="col-lg-8">
+        <h1 class="h3 mb-3">Edit profile</h1>
+        {{ form_start(form, {attr: {novalidate: 'novalidate', 'data-controller': 'image-preview'}}) }}
+            <div class="row g-4">
+                <div class="col-sm-3 text-center">
+                    <div class="mb-2">
+                        {% if app.user.avatarFilename %}
+                            <img src="{{ upload_url(app.user.avatarFilename) }}" alt="Current picture" class="avatar avatar--xl" data-image-preview-target="output">
+                        {% else %}
+                            <img alt="Preview" class="avatar avatar--xl d-none" data-image-preview-target="output">
+                            {{ include('_partials/_avatar.html.twig', {user: app.user, size: 120}) }}
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-sm-9">
+                    {{ form_row(form.displayName) }}
+                    {{ form_row(form.bio) }}
+                    {{ form_row(form.avatarFile) }}
+                    {% if app.user.avatarFilename %}{{ form_row(form.removeAvatar) }}{% else %}{% do form.removeAvatar.setRendered() %}{% endif %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">Save profile</button>
+                        <a href="{{ path('app_profile') }}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </div>
+            </div>
+        {{ form_end(form) }}
+
+        {# Danger zone: permanent deletion, confirmed by typing the word "delete". #}
+        <section id="delete-account" class="danger-zone mt-5" aria-labelledby="delete-heading">
+            <h2 id="delete-heading" class="h5">Delete account</h2>
+            <p class="mb-2"><strong>This is permanent and cannot be undone.</strong> We will delete your account and everything linked to it:</p>
+            <ul class="small mb-3">
+                <li>all your film reviews and director reviews (film ratings are recalculated without them)</li>
+                <li>your reactions, reports, watched list, profile picture and bio</li>
+                <li>your sign-in details; you will be logged out straight away</li>
+            </ul>
+            <p class="small text-body-secondary">Films you added stay on {{ site_name }} for others to review, without your name.</p>
+            <form method="post" action="{{ path('app_profile_delete') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete-account') }}">
+                <label for="delete-confirm" class="form-label">Type <strong>delete</strong> to confirm</label>
+                <div class="d-flex flex-wrap gap-2">
+                    <input id="delete-confirm" name="confirm" type="text" class="form-control" autocomplete="off" spellcheck="false" required style="max-width: 14rem">
+                    <button type="submit" class="btn btn-danger">Permanently delete my account</button>
+                </div>
+            </form>
+        </section>
+    </div></div>
+{% endblock %}

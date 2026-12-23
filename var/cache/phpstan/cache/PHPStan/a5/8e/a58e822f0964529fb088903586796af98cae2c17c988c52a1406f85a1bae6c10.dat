@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-420352c1418e1c3d74bd386591bd267e8014a4fb1fff6decf8380127bd11dcbe-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:64:"symfony\bundle\frameworkbundle\command\translationextractcommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

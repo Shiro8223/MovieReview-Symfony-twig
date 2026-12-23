@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-6d9d892924543da6fbeb4aab3066734f83b0620b8a29b089db6dd8ebe4a5dd7f-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:40:"symfony\bridge\twig\command\debugcommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

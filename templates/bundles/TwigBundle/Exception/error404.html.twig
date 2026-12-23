@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page not found{% endblock %}
+
+{% block body %}
+    <div class="text-center py-5">
+        <p class="display-1 fw-bold mb-0">404</p>
+        <h1 class="h3">This page has left the cinema</h1>
+        <p class="text-body-secondary">The film or page you were looking for doesn't exist (or was removed).</p>
+        <form class="d-flex gap-2 justify-content-center my-4" action="{{ path('app_movie_index') }}" method="get" role="search">
+            <label class="visually-hidden" for="q404">Search movies</label>
+            <input id="q404" type="search" name="q" class="form-control" style="max-width: 20rem" placeholder="Search for a movie">
+            <button class="btn btn-warning">Search</button>
+        </form>
+        <a href="{{ path('app_home') }}">Back to the homepage</a>
+    </div>
+{% endblock %}

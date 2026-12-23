@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-88b90a89eb46a61964e4f72371c588194c0e4e3591b343b627eef9b02c119cd9-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:66:"symfony\component\security\core\authentication\token\abstracttoken";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

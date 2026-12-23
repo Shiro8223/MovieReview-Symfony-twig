@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-3b628597f309cee7c5c2837d4c5261e86433e74a35c6031b9c5f99b86fbee680-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:31:"symfony\component\dotenv\dotenv";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

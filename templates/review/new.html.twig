@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Review {{ movie }}{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-3">Your review of <a href="{{ path('app_movie_show', {slug: movie.slug}) }}">{{ movie }}</a></h1>
+    {{ include('review/_form.html.twig', {button_label: 'Publish review'}) }}
+{% endblock %}

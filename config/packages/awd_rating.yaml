@@ -1,0 +1,6 @@
+# Configuration for the reusable awd/rating-bundle (packages/rating-bundle).
+# Inspect the full, validated tree with: php bin/console config:dump-reference awd_rating
+awd_rating:
+    scale: 5                 # 1-5 stars
+    confidence_threshold: 3  # "m": a film needs ~3 reviews before its own mean dominates its ranking
+    prior_mean: ~            # "C": null -> the site-wide mean is passed in at runtime

@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-34ac2fa68ff16f196a0a3b4bac754f3a7e535605bd7247922a2f6f4f818cfb23-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:50:"symfony\component\security\core\user\userinterface";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

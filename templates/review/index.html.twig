@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Latest reviews{% endblock %}
+
+{% block body %}
+    <div class="results-bar mb-3">
+        <div>
+            <h1 class="h3 mb-0">Latest reviews</h1>
+            <span class="text-body-secondary small" role="status">{{ reviews.totalItemCount }} {{ reviews.totalItemCount == 1 ? 'review' : 'reviews' }}{{ min_rating ? ' rated ' ~ min_rating ~ '★' ~ (min_rating < 5 ? ' or more') }}</span>
+        </div>
+        <nav aria-label="Review pages">{{ knp_pagination_render(reviews) }}</nav>
+    </div>
+
+    <div class="row g-4">
+        {# ---------------- filters: same star control and red theme as Browse ---------------- #}
+        <aside class="col-lg-3" aria-labelledby="feed-filters-heading">
+            <div class="facets">
+                <div class="facets__head"><h2 id="feed-filters-heading" class="h6 mb-0">Filter reviews</h2></div>
+                <div class="facet">
+                    <p class="facet__title mb-1" id="star-filter-label">Minimum rating</p>
+                    <div class="star-filter" role="group" aria-labelledby="star-filter-label">
+                        {% for n in 1..5 %}
+                            <a class="star-filter__star {{ min_rating and n <= min_rating ? 'is-on' }}" href="{{ path('app_review_index', {min: n, sort: sort}) }}"
+                               aria-label="{{ n == 5 ? '5 stars only' : n ~ ' stars and up' }}" {{ min_rating == n ? 'aria-current="true"' }}>★</a>
+                        {% endfor %}
+                    </div>
+                    <p class="small facet-note mb-0">
+                        {% if min_rating %}{{ min_rating == 5 ? '5 stars only' : min_rating ~ ' stars and up' }} &middot; <a href="{{ path('app_review_index', {sort: sort}) }}">clear</a>
+                        {% else %}Any rating. Click a star to filter.{% endif %}
+                    </p>
+                </div>
+                <form method="get" class="facet mb-0" data-controller="autosubmit">
+                    {% if min_rating %}<input type="hidden" name="min" value="{{ min_rating }}">{% endif %}
+                    <label for="feed-sort" class="facet__title d-block">Sort by</label>
+                    <select id="feed-sort" name="sort" class="form-select" data-action="autosubmit#submit">
+                        {% for label, value in constant('App\\Repository\\ReviewRepository::FEED_SORTS') %}
+                            <option value="{{ value }}" {{ value == sort ? 'selected' }}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <noscript><button class="btn btn-sm btn-quiet mt-2">Apply</button></noscript>
+                </form>
+            </div>
+        </aside>
+
+        {# ---------------- feed: each review beside its film's poster ---------------- #}
+        <section class="col-lg-9" aria-label="Reviews">
+            {% for review in reviews %}
+                <div class="feed-item">
+                    <a class="feed-item__poster" href="{{ path('app_movie_show', {slug: review.movie.slug}) }}" tabindex="-1" aria-hidden="true">
+                        {{ include('_partials/_poster.html.twig', {movie: review.movie}) }}
+                    </a>
+                    {{ include('_partials/_review_card.html.twig', {review: review, show_movie: true}) }}
+                </div>
+            {% else %}
+                <div class="empty-state text-center py-5">
+                    <p class="fs-5 mb-2">No reviews match.</p>
+                    <a href="{{ path('app_review_index') }}">Show all reviews</a>
+                </div>
+            {% endfor %}
+        </section>
+    </div>
+{% endblock %}

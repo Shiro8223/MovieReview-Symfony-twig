@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-20e216e07681a165335120cdc1bdc829691b8f4046f42bfc5671c5e0d1181493-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:41:"doctrine\orm\transactionrequiredexception";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

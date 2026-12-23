@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add a movie{% endblock %}
+
+{% block body %}
+    <h1 class="h3">Add a movie</h1>
+    <p class="text-body-secondary">
+        Can't find a film? Add it here and you'll go straight on to write your review. Other members can then review it too.
+        Directors and actors that already exist are reused automatically.
+    </p>
+    {{ include('movie/_form.html.twig', {button_label: 'Add movie & write review'}) }}
+{% endblock %}

@@ -1,0 +1,45 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v2-244b590f7b5d9fc2d545142254c832720607a94d1a003b33290f13c4b804e14a-8.4.28-6.75.0.6";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:8:"filename";s:108:"C:/Users/Elven/Downloads/MovieReviews/vendor/composer/../symfony/routing/Generator/UrlGeneratorInterface.php";}}s:9:"namespace";s:35:"Symfony\Component\Routing\Generator";s:4:"name";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:9:"shortName";s:21:"UrlGeneratorInterface";s:11:"isInterface";b:1;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:0;s:10:"docComment";s:638:"/**
+ * UrlGeneratorInterface is the interface that all URL generator classes must implement.
+ *
+ * The constants in this interface define the different types of resource references that
+ * are declared in RFC 3986: http://tools.ietf.org/html/rfc3986
+ * We are using the term "URL" instead of "URI" as this is more common in web applications
+ * and we do not need to distinguish them as the difference is mostly semantical and
+ * less technical. Generating URIs, i.e. representation-independent resource identifiers,
+ * is also possible.
+ *
+ * @author Fabien Potencier <fabien@symfony.com>
+ * @author Tobias Schultze <http://tobion.de>
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:32;s:7:"endLine";i:80;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:1:{i:0;s:54:"Symfony\Component\Routing\RequestContextAwareInterface";}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:4:{s:12:"ABSOLUTE_URL";a:12:{s:18:"declaringClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:21:"implementingClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:4:"name";s:12:"ABSOLUTE_URL";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:1:"0";s:10:"attributes";a:6:{s:9:"startLine";i:37;s:7:"endLine";i:37;s:13:"startTokenPos";i:51;s:12:"startFilePos";i:1383;s:11:"endTokenPos";i:51;s:10:"endFilePos";i:1383;}}s:10:"docComment";s:73:"/**
+ * Generates an absolute URL, e.g. "http://example.com/dir/file".
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:37;s:7:"endLine";i:37;s:11:"startColumn";i:5;s:9:"endColumn";i:34;}s:13:"ABSOLUTE_PATH";a:12:{s:18:"declaringClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:21:"implementingClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:4:"name";s:13:"ABSOLUTE_PATH";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:1:"1";s:10:"attributes";a:6:{s:9:"startLine";i:42;s:7:"endLine";i:42;s:13:"startTokenPos";i:64;s:12:"startFilePos";i:1489;s:11:"endTokenPos";i:64;s:10:"endFilePos";i:1489;}}s:10:"docComment";s:56:"/**
+ * Generates an absolute path, e.g. "/dir/file".
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:42;s:7:"endLine";i:42;s:11:"startColumn";i:5;s:9:"endColumn";i:35;}s:13:"RELATIVE_PATH";a:12:{s:18:"declaringClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:21:"implementingClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:4:"name";s:13:"RELATIVE_PATH";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:1:"2";s:10:"attributes";a:6:{s:9:"startLine";i:49;s:7:"endLine";i:49;s:13:"startTokenPos";i:77;s:12:"startFilePos";i:1684;s:11:"endTokenPos";i:77;s:10:"endFilePos";i:1684;}}s:10:"docComment";s:137:"/**
+ * Generates a relative path based on the current request path, e.g. "../parent-file".
+ *
+ * @see UrlGenerator::getRelativePath()
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:49;s:7:"endLine";i:49;s:11:"startColumn";i:5;s:9:"endColumn";i:35;}s:12:"NETWORK_PATH";a:12:{s:18:"declaringClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:21:"implementingClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:4:"name";s:12:"NETWORK_PATH";s:9:"modifiers";i:1;s:4:"type";N;s:5:"value";a:2:{s:4:"code";s:1:"3";s:10:"attributes";a:6:{s:9:"startLine";i:55;s:7:"endLine";i:55;s:13:"startTokenPos";i:90;s:12:"startFilePos";i:1872;s:11:"endTokenPos";i:90;s:10:"endFilePos";i:1872;}}s:10:"docComment";s:135:"/**
+ * Generates a network path, e.g. "//example.com/dir/file".
+ * Such reference reuses the current scheme but specifies the host.
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:55;s:7:"endLine";i:55;s:11:"startColumn";i:5;s:9:"endColumn";i:34;}}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:1:{s:8:"generate";a:20:{s:4:"name";s:8:"generate";s:10:"parameters";a:3:{s:4:"name";a:14:{s:4:"name";s:4:"name";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:79;s:7:"endLine";i:79;s:11:"startColumn";i:30;s:9:"endColumn";i:41;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}s:10:"parameters";a:14:{s:4:"name";s:10:"parameters";s:7:"default";a:2:{s:4:"code";s:2:"[]";s:10:"attributes";a:6:{s:9:"startLine";i:79;s:7:"endLine";i:79;s:13:"startTokenPos";i:112;s:12:"startFilePos";i:3411;s:11:"endTokenPos";i:113;s:10:"endFilePos";i:3412;}}s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"array";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:79;s:7:"endLine";i:79;s:11:"startColumn";i:44;s:9:"endColumn";i:65;s:14:"parameterIndex";i:1;s:10:"isOptional";b:1;}s:13:"referenceType";a:14:{s:4:"name";s:13:"referenceType";s:7:"default";a:2:{s:4:"code";s:19:"self::ABSOLUTE_PATH";s:10:"attributes";a:6:{s:9:"startLine";i:79;s:7:"endLine";i:79;s:13:"startTokenPos";i:122;s:12:"startFilePos";i:3436;s:11:"endTokenPos";i:124;s:10:"endFilePos";i:3454;}}s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:3:"int";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:79;s:7:"endLine";i:79;s:11:"startColumn";i:68;s:9:"endColumn";i:107;s:14:"parameterIndex";i:2;s:10:"isOptional";b:1;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:6:"string";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:1383:"/**
+ * Generates a URL or path for a specific route based on the given parameters.
+ *
+ * Parameters that reference placeholders in the route pattern will substitute them in the
+ * path or host. Extra params are added as query string to the URL.
+ *
+ * When the passed reference type cannot be generated for the route because it requires a different
+ * host or scheme than the current one, the method will return a more comprehensive reference
+ * that includes the required params. For example, when you call this method with $referenceType = ABSOLUTE_PATH
+ * but the route requires the https scheme whereas the current scheme is http, it will instead return an
+ * ABSOLUTE_URL with the https scheme and the current host. This makes sure the generated URL matches
+ * the route in any case.
+ *
+ * If there is no route with the given name, the generator must throw the RouteNotFoundException.
+ *
+ * The special parameter _fragment will be used as the document fragment suffixed to the final URL.
+ *
+ * @throws RouteNotFoundException              If the named route doesn't exist
+ * @throws MissingMandatoryParametersException When some parameters are missing that are mandatory for the route
+ * @throws InvalidParameterException           When a parameter value for a placeholder is not correct because
+ *                                             it does not match the requirement
+ */";s:9:"startLine";i:79;s:7:"endLine";i:79;s:11:"startColumn";i:5;s:9:"endColumn";i:117;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:35:"Symfony\Component\Routing\Generator";s:18:"declaringClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:21:"implementingClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:16:"currentClassName";s:57:"Symfony\Component\Routing\Generator\UrlGeneratorInterface";s:9:"aliasName";N;}}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}

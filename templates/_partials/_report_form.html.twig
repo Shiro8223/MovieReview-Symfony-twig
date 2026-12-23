@@ -1,0 +1,24 @@
+{#
+    "Report" for a review. A native <details> disclosure (keyboard and screen-reader friendly, no JavaScript):
+    the summary opens a small form with a required reason. Params: action, token_id, reported (bool), form_id
+#}
+{% if reported %}
+    <span class="report-done small text-body-secondary"><span aria-hidden="true">⚑</span> Reported</span>
+{% else %}
+    <details class="report">
+        <summary class="report__toggle"><span aria-hidden="true">⚑</span> Report</summary>
+        <form method="post" action="{{ action }}" class="report__form">
+            <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+            <fieldset>
+                <legend class="small fw-semibold mb-1">Why should a moderator look at this?</legend>
+                {% for reason in enum_cases('App\\Enum\\ReportReason') %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="reason" value="{{ reason.value }}" id="{{ form_id }}-{{ reason.value }}" required>
+                        <label class="form-check-label small" for="{{ form_id }}-{{ reason.value }}">{{ reason.label }}</label>
+                    </div>
+                {% endfor %}
+            </fieldset>
+            <button type="submit" class="btn btn-sm btn-warning mt-2">Send report</button>
+        </form>
+    </details>
+{% endif %}

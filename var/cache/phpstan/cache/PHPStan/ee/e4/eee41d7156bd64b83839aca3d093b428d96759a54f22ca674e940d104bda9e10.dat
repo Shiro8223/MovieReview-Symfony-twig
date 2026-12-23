@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-c3255246c2b8db2eb4435c2bf68544b5bbff420fabd4044ada9c2e21e60e730d-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:56:"doctrine\orm\tools\console\command\validateschemacommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

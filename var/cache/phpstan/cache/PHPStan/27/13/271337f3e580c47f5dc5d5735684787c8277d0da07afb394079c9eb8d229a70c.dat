@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-7d20e2022f0fa0fe55b01e66919339a861f8cf71fa4d4a8d5a4fe1e82913ff0e-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:37:"doctrine\orm\mapping\uniqueconstraint";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

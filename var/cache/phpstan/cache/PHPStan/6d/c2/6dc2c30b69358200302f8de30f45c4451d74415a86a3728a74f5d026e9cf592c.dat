@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-b21db6daa374a875e445ce303c5adc6d3f8e4f9d667ccaeb8b007d232396653b-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:50:"symfony\bundle\frameworkbundle\test\kerneltestcase";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

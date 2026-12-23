@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-146e08b9cbd522945dbfc2844357af0dcdd9a3cd7505ca86853827b240f47ae6-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:76:"symfony\component\security\core\authorization\accessdecisionmanagerinterface";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

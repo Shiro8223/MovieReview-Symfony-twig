@@ -1,0 +1,14 @@
+{#
+    Delete button for a film review or director review, confirmed in the site's dialog (confirm_controller.js).
+    Params: action, token_id, redirect (local path to return to, optional), label (default "Delete"),
+            btn_class (default "btn btn-sm btn-outline-danger")
+#}
+<form method="post" action="{{ action }}" class="d-inline"
+      data-controller="confirm" data-action="confirm#ask"
+      data-confirm-title-value="Delete this review?"
+      data-confirm-message-value="It will be removed permanently, together with its reactions. This cannot be undone."
+      data-confirm-button-value="Delete review">
+    <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+    {% if redirect|default(null) %}<input type="hidden" name="redirect" value="{{ redirect }}">{% endif %}
+    <button type="submit" class="{{ btn_class|default('btn btn-sm btn-outline-danger') }}">{{ label|default('Delete') }}</button>
+</form>

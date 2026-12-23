@@ -1,0 +1,63 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v2-396fda92c2b163247ef5bb743744e4e76939a854a05444bec84324ebdc9ba069-8.4.28-6.75.0.6";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:40:"Symfony\Component\Form\FormTypeInterface";s:8:"filename";s:91:"C:/Users/Elven/Downloads/MovieReviews/vendor/composer/../symfony/form/FormTypeInterface.php";}}s:9:"namespace";s:22:"Symfony\Component\Form";s:4:"name";s:40:"Symfony\Component\Form\FormTypeInterface";s:9:"shortName";s:17:"FormTypeInterface";s:11:"isInterface";b:1;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:0;s:10:"docComment";s:58:"/**
+ * @author Bernhard Schussek <bschussek@gmail.com>
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:19;s:7:"endLine";i:98;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:0:{}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:0:{}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:6:{s:9:"getParent";a:20:{s:4:"name";s:9:"getParent";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:203:"/**
+ * Returns the name of the parent type.
+ *
+ * The parent type and its extensions will configure the form with the
+ * following methods before the current implementation.
+ *
+ * @return string|null
+ */";s:9:"startLine";i:29;s:7:"endLine";i:29;s:11:"startColumn";i:5;s:9:"endColumn";i:32;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:22:"Symfony\Component\Form";s:18:"declaringClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:21:"implementingClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:16:"currentClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:9:"aliasName";N;}s:16:"configureOptions";a:20:{s:4:"name";s:16:"configureOptions";s:10:"parameters";a:1:{s:8:"resolver";a:14:{s:4:"name";s:8:"resolver";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:49:"Symfony\Component\OptionsResolver\OptionsResolver";s:12:"isIdentifier";b:0;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:36;s:7:"endLine";i:36;s:11:"startColumn";i:38;s:9:"endColumn";i:62;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:67:"/**
+ * Configures the options for this type.
+ *
+ * @return void
+ */";s:9:"startLine";i:36;s:7:"endLine";i:36;s:11:"startColumn";i:5;s:9:"endColumn";i:64;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:22:"Symfony\Component\Form";s:18:"declaringClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:21:"implementingClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:16:"currentClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:9:"aliasName";N;}s:9:"buildForm";a:20:{s:4:"name";s:9:"buildForm";s:10:"parameters";a:2:{s:7:"builder";a:14:{s:4:"name";s:7:"builder";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:43:"Symfony\Component\Form\FormBuilderInterface";s:12:"isIdentifier";b:0;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:50;s:7:"endLine";i:50;s:11:"startColumn";i:31;s:9:"endColumn";i:59;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}s:7:"options";a:14:{s:4:"name";s:7:"options";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"array";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:50;s:7:"endLine";i:50;s:11:"startColumn";i:62;s:9:"endColumn";i:75;s:14:"parameterIndex";i:1;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:280:"/**
+ * Builds the form.
+ *
+ * This method is called for each type in the hierarchy starting from the
+ * top most type. Type extensions can further modify the form.
+ *
+ * @param array<string, mixed> $options
+ *
+ * @return void
+ *
+ * @see FormTypeExtensionInterface::buildForm()
+ */";s:9:"startLine";i:50;s:7:"endLine";i:50;s:11:"startColumn";i:5;s:9:"endColumn";i:77;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:22:"Symfony\Component\Form";s:18:"declaringClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:21:"implementingClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:16:"currentClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:9:"aliasName";N;}s:9:"buildView";a:20:{s:4:"name";s:9:"buildView";s:10:"parameters";a:3:{s:4:"view";a:14:{s:4:"name";s:4:"view";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:31:"Symfony\Component\Form\FormView";s:12:"isIdentifier";b:0;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:68;s:7:"endLine";i:68;s:11:"startColumn";i:31;s:9:"endColumn";i:44;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}s:4:"form";a:14:{s:4:"name";s:4:"form";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:36:"Symfony\Component\Form\FormInterface";s:12:"isIdentifier";b:0;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:68;s:7:"endLine";i:68;s:11:"startColumn";i:47;s:9:"endColumn";i:65;s:14:"parameterIndex";i:1;s:10:"isOptional";b:0;}s:7:"options";a:14:{s:4:"name";s:7:"options";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"array";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:68;s:7:"endLine";i:68;s:11:"startColumn";i:68;s:9:"endColumn";i:81;s:14:"parameterIndex";i:2;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:503:"/**
+ * Builds the form view.
+ *
+ * This method is called for each type in the hierarchy starting from the
+ * top most type. Type extensions can further modify the view.
+ *
+ * A view of a form is built before the views of the child forms are built.
+ * This means that you cannot access child views in this method. If you need
+ * to do so, move your logic to {@link finishView()} instead.
+ *
+ * @param array<string, mixed> $options
+ *
+ * @return void
+ *
+ * @see FormTypeExtensionInterface::buildView()
+ */";s:9:"startLine";i:68;s:7:"endLine";i:68;s:11:"startColumn";i:5;s:9:"endColumn";i:83;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:22:"Symfony\Component\Form";s:18:"declaringClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:21:"implementingClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:16:"currentClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:9:"aliasName";N;}s:10:"finishView";a:20:{s:4:"name";s:10:"finishView";s:10:"parameters";a:3:{s:4:"view";a:14:{s:4:"name";s:4:"view";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:31:"Symfony\Component\Form\FormView";s:12:"isIdentifier";b:0;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:87;s:7:"endLine";i:87;s:11:"startColumn";i:32;s:9:"endColumn";i:45;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}s:4:"form";a:14:{s:4:"name";s:4:"form";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:36:"Symfony\Component\Form\FormInterface";s:12:"isIdentifier";b:0;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:87;s:7:"endLine";i:87;s:11:"startColumn";i:48;s:9:"endColumn";i:66;s:14:"parameterIndex";i:1;s:10:"isOptional";b:0;}s:7:"options";a:14:{s:4:"name";s:7:"options";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"array";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:87;s:7:"endLine";i:87;s:11:"startColumn";i:69;s:9:"endColumn";i:82;s:14:"parameterIndex";i:2;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:590:"/**
+ * Finishes the form view.
+ *
+ * This method gets called for each type in the hierarchy starting from the
+ * top most type. Type extensions can further modify the view.
+ *
+ * When this method is called, views of the form's children have already
+ * been built and finished and can be accessed. You should only implement
+ * such logic in this method that actually accesses child views. For everything
+ * else you are recommended to implement {@link buildView()} instead.
+ *
+ * @param array<string, mixed> $options
+ *
+ * @return void
+ *
+ * @see FormTypeExtensionInterface::finishView()
+ */";s:9:"startLine";i:87;s:7:"endLine";i:87;s:11:"startColumn";i:5;s:9:"endColumn";i:84;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:22:"Symfony\Component\Form";s:18:"declaringClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:21:"implementingClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:16:"currentClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:9:"aliasName";N;}s:14:"getBlockPrefix";a:20:{s:4:"name";s:14:"getBlockPrefix";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:238:"/**
+ * Returns the prefix of the template block name for this type.
+ *
+ * The block prefix defaults to the underscored short class name with
+ * the "Type" suffix removed (e.g. "UserProfileType" => "user_profile").
+ *
+ * @return string
+ */";s:9:"startLine";i:97;s:7:"endLine";i:97;s:11:"startColumn";i:5;s:9:"endColumn";i:37;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:22:"Symfony\Component\Form";s:18:"declaringClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:21:"implementingClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:16:"currentClassName";s:40:"Symfony\Component\Form\FormTypeInterface";s:9:"aliasName";N;}}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}

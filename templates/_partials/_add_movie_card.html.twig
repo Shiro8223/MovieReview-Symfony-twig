@@ -1,0 +1,8 @@
+{# "Add a movie" template tile: looks like an empty film card with a plus where the poster would be. Params: title (optional prefill) #}
+<a class="add-movie-card" href="{{ path('app_movie_new', title|default('') ? {title: title} : {}) }}">
+    <span class="add-movie-card__art" aria-hidden="true"><span class="add-movie-card__plus">+</span></span>
+    <span class="add-movie-card__body">
+        <span class="d-block h6 mb-1">Add a movie</span>
+        <span class="d-block small text-body-secondary">{{ title|default('') ? 'Add "' ~ title ~ '" to ' ~ site_name : 'Can\'t find a film? Add it, then review it.' }}</span>
+    </span>
+</a>

@@ -1,0 +1,36 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v2-d767f0f1005e42b2fc6d0615d5bf6a359201be3d4beb8daa7a5f405b164026db-8.4.28-6.75.0.6";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:33:"Twig\Extension\ExtensionInterface";s:8:"filename";s:103:"C:/Users/Elven/Downloads/MovieReviews/vendor/composer/../twig/twig/src/Extension/ExtensionInterface.php";}}s:9:"namespace";s:14:"Twig\Extension";s:4:"name";s:33:"Twig\Extension\ExtensionInterface";s:9:"shortName";s:18:"ExtensionInterface";s:11:"isInterface";b:1;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:0;s:10:"docComment";s:176:"/**
+ * Interface implemented by extension classes.
+ *
+ * @author Fabien Potencier <fabien@symfony.com>
+ *
+ * @method array<ExpressionParserInterface> getExpressionParsers()
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:32;s:7:"endLine";i:80;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:0:{}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:0:{}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:6:{s:15:"getTokenParsers";a:20:{s:4:"name";s:15:"getTokenParsers";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:111:"/**
+ * Returns the token parser instances to add to the existing list.
+ *
+ * @return TokenParserInterface[]
+ */";s:9:"startLine";i:39;s:7:"endLine";i:39;s:11:"startColumn";i:5;s:9:"endColumn";i:38;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:14:"Twig\Extension";s:18:"declaringClassName";s:33:"Twig\Extension\ExtensionInterface";s:21:"implementingClassName";s:33:"Twig\Extension\ExtensionInterface";s:16:"currentClassName";s:33:"Twig\Extension\ExtensionInterface";s:9:"aliasName";N;}s:15:"getNodeVisitors";a:20:{s:4:"name";s:15:"getNodeVisitors";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:111:"/**
+ * Returns the node visitor instances to add to the existing list.
+ *
+ * @return NodeVisitorInterface[]
+ */";s:9:"startLine";i:46;s:7:"endLine";i:46;s:11:"startColumn";i:5;s:9:"endColumn";i:38;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:14:"Twig\Extension";s:18:"declaringClassName";s:33:"Twig\Extension\ExtensionInterface";s:21:"implementingClassName";s:33:"Twig\Extension\ExtensionInterface";s:16:"currentClassName";s:33:"Twig\Extension\ExtensionInterface";s:9:"aliasName";N;}s:10:"getFilters";a:20:{s:4:"name";s:10:"getFilters";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:92:"/**
+ * Returns a list of filters to add to the existing list.
+ *
+ * @return TwigFilter[]
+ */";s:9:"startLine";i:53;s:7:"endLine";i:53;s:11:"startColumn";i:5;s:9:"endColumn";i:33;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:14:"Twig\Extension";s:18:"declaringClassName";s:33:"Twig\Extension\ExtensionInterface";s:21:"implementingClassName";s:33:"Twig\Extension\ExtensionInterface";s:16:"currentClassName";s:33:"Twig\Extension\ExtensionInterface";s:9:"aliasName";N;}s:8:"getTests";a:20:{s:4:"name";s:8:"getTests";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:88:"/**
+ * Returns a list of tests to add to the existing list.
+ *
+ * @return TwigTest[]
+ */";s:9:"startLine";i:60;s:7:"endLine";i:60;s:11:"startColumn";i:5;s:9:"endColumn";i:31;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:14:"Twig\Extension";s:18:"declaringClassName";s:33:"Twig\Extension\ExtensionInterface";s:21:"implementingClassName";s:33:"Twig\Extension\ExtensionInterface";s:16:"currentClassName";s:33:"Twig\Extension\ExtensionInterface";s:9:"aliasName";N;}s:12:"getFunctions";a:20:{s:4:"name";s:12:"getFunctions";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:96:"/**
+ * Returns a list of functions to add to the existing list.
+ *
+ * @return TwigFunction[]
+ */";s:9:"startLine";i:67;s:7:"endLine";i:67;s:11:"startColumn";i:5;s:9:"endColumn";i:35;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:14:"Twig\Extension";s:18:"declaringClassName";s:33:"Twig\Extension\ExtensionInterface";s:21:"implementingClassName";s:33:"Twig\Extension\ExtensionInterface";s:16:"currentClassName";s:33:"Twig\Extension\ExtensionInterface";s:9:"aliasName";N;}s:12:"getOperators";a:20:{s:4:"name";s:12:"getOperators";s:10:"parameters";a:0:{}s:16:"returnsReference";b:0;s:10:"returnType";N;s:10:"attributes";a:0:{}s:10:"docComment";s:412:"/**
+ * Returns a list of operators to add to the existing list.
+ *
+ * @return array<array>
+ *
+ * @psalm-return array{
+ *     array<string, array{precedence: int, precedence_change?: PrecedenceChange, class: class-string<AbstractUnary>}>,
+ *     array<string, array{precedence: int, precedence_change?: PrecedenceChange, class?: class-string<AbstractBinary>, associativity: ExpressionParser::OPERATOR_*}>
+ * }
+ */";s:9:"startLine";i:79;s:7:"endLine";i:79;s:11:"startColumn";i:5;s:9:"endColumn";i:35;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:14:"Twig\Extension";s:18:"declaringClassName";s:33:"Twig\Extension\ExtensionInterface";s:21:"implementingClassName";s:33:"Twig\Extension\ExtensionInterface";s:16:"currentClassName";s:33:"Twig\Extension\ExtensionInterface";s:9:"aliasName";N;}}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}

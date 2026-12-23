@@ -1,0 +1,10 @@
+twig:
+    file_name_pattern: '*.twig'
+    # Bootstrap 5 markup for every form; awd/rating-bundle prepends its own star_rating theme.
+    form_themes: ['bootstrap_5_layout.html.twig']
+    globals:
+        site_name: 'CineCritique'
+
+when@test:
+    twig:
+        strict_variables: true

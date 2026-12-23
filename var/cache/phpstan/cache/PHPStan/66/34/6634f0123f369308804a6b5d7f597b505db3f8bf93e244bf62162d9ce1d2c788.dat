@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-22aa057e69156cbb9945d0a3c28813d5f461df7fc7598fc3cf0a1b3fcc6b03a2-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:27:"doctrine\dbal\parametertype";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

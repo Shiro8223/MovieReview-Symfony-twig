@@ -1,0 +1,142 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Honest movie reviews{% endblock %}
+
+{# Boxy, full-width "see more" link closing a section: big target, arrow, count as a reason to click. #}
+{% macro section_cta(href, text, detail) %}
+    <a class="section-cta" href="{{ href }}"><span>{{ text }}{% if detail %} <small>{{ detail }}</small>{% endif %}</span><span class="section-cta__arrow" aria-hidden="true">→</span></a>
+{% endmacro %}
+
+{% block hero %}
+    {#
+        Spotlight carousel. Each slide blends the film's poster into the header the way streaming services do:
+        a blurred colour wash plus the poster itself at full header height, faded out at its edges so it reads
+        as part of the backdrop rather than a pasted-on rectangle. The whole slide links to the film.
+
+        carousel_controller.js cross-fades slides every 7 s in a loop. Edge zones on the left and right reveal
+        previous/next arrows on hover or keyboard focus. The indicator row spans the full width; its active
+        segment fills up as a countdown, and clicking a segment shows that film and holds it for twice the cycle.
+        Rotation pauses while the pointer or focus is inside and never runs for people who prefer reduced motion.
+        Without JavaScript the first slide simply shows.
+    #}
+    {% set spotlight = top_rated|slice(0, 6) %}
+    <section class="spotlight" aria-roledescription="carousel" aria-label="Spotlight: top-rated films"
+             data-controller="carousel" data-carousel-interval-value="7000"
+             data-action="mouseenter->carousel#hold mouseleave->carousel#release focusin->carousel#hold focusout->carousel#release">
+        <div class="spotlight__stage" data-carousel-target="viewport" aria-live="off">
+            {% for movie in spotlight %}
+                <div class="spotlight__slide {{ loop.first ? 'is-active' }}" role="group" aria-roledescription="slide"
+                     aria-label="{{ loop.index }} of {{ spotlight|length }}: {{ movie.title }}"
+                     data-carousel-target="slide" {{ not loop.first ? 'hidden' }}>
+                    {% if movie.posterFilename %}
+                        <div class="spotlight__art" aria-hidden="true">
+                            <div class="spotlight__art-glow" style="--bg: url('{{ upload_url(movie.posterFilename) }}')"></div>
+                        </div>
+                        {# The poster sits inside a container-width frame, so its right edge lines up with the content
+                           edge exactly as the text does on the left: equal room for both edge arrows. #}
+                        <div class="spotlight__frame container" aria-hidden="true">
+                            <img class="spotlight__art-img" src="{{ upload_url(movie.posterFilename) }}" alt="" {{ loop.first ? '' : 'loading="lazy"' }}>
+                        </div>
+                    {% endif %}
+                    <div class="spotlight__shade" aria-hidden="true"></div>
+                    <div class="container">
+                        <a class="spotlight__link spotlight__inner" href="{{ path('app_movie_show', {slug: movie.slug}) }}">
+                            <div class="spotlight__kicker">Spotlight &middot; #{{ loop.index }} top rated</div>
+                            <h2 class="spotlight__title">{{ movie.title }}</h2>
+                            <p class="spotlight__meta mb-2">{{ movie.releaseYear }} &middot; {{ movie.runningTimeLabel }} &middot; directed by {{ movie.director.name }}</p>
+                            {% if movie.reviewCount > 0 %}
+                                <p class="mb-3">{{ awd_rating_stars(movie.averageRating, {size: 'md', show_value: true}) }} <span class="spotlight__meta small">from {{ movie.reviewCount }} {{ movie.reviewCount == 1 ? 'review' : 'reviews' }}</span></p>
+                            {% endif %}
+                            {% if movie.synopsis %}<p class="spotlight__synopsis">{{ movie.synopsis }}</p>{% endif %}
+                            <span class="btn btn-warning mt-1">Read the reviews <span aria-hidden="true">→</span></span>
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if spotlight|length > 1 %}
+            <button type="button" class="spot-edge spot-edge--prev" data-action="carousel#previous" data-carousel-target="edge" aria-label="Previous film" hidden>
+                <span aria-hidden="true">‹</span>
+            </button>
+            <button type="button" class="spot-edge spot-edge--next" data-action="carousel#next" data-carousel-target="edge" aria-label="Next film" hidden>
+                <span aria-hidden="true">›</span>
+            </button>
+            <div class="spot-indicators" data-carousel-target="controls" hidden>
+                <div class="container spot-indicators__row" role="group" aria-label="Choose a spotlight film">
+                    {% for movie in spotlight %}
+                        <button type="button" class="spot-ind" data-action="carousel#goTo" data-carousel-index-param="{{ loop.index0 }}" data-carousel-target="dot"
+                                aria-label="Show {{ movie.title }}" title="{{ movie.title }}" {{ loop.first ? 'aria-current="true"' }}>
+                            <span class="spot-ind__bar" aria-hidden="true"><span class="spot-ind__fill"></span></span>
+                        </button>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
+
+{% block body %}
+    <section class="mb-5" aria-labelledby="top-rated-heading">
+        <div class="section-head">
+            <h2 id="top-rated-heading" class="h3">Top rated</h2>
+            <p>Ranked by weighted rating, so films need several reviews to reach the top.</p>
+        </div>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3">
+            {% for movie in top_rated %}
+                <div class="col">{{ include('_partials/_movie_card.html.twig') }}</div>
+            {% else %}
+                <p class="text-body-secondary">No reviews yet. Be the first!</p>
+            {% endfor %}
+        </div>
+        {{ _self.section_cta(path('app_movie_index', {sort: 'top'}), 'Browse every film by rating', movie_count ~ ' films') }}
+    </section>
+
+    {% if top_directors %}
+        <section class="mb-5" aria-labelledby="directors-heading">
+            <div class="section-head">
+                <h2 id="directors-heading" class="h3">Directors to explore</h2>
+                <p>Rated by members for their whole body of work, not just one film.</p>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+                {% for row in top_directors %}
+                    <div class="col">{{ include('director/_director_card.html.twig', {row: row}) }}</div>
+                {% endfor %}
+            </div>
+            {{ _self.section_cta(path('app_director_index', {sort: 'top'}), 'Explore all directors', null) }}
+        </section>
+    {% endif %}
+
+    <div class="row g-4">
+        <section class="col-lg-7" aria-labelledby="latest-heading">
+            <div class="section-head"><h2 id="latest-heading" class="h3">Latest reviews</h2></div>
+            {% for review in latest_reviews %}
+                {{ include('_partials/_review_card.html.twig', {review: review, show_movie: true}) }}
+            {% else %}
+                <p class="text-body-secondary">Nothing here yet.</p>
+            {% endfor %}
+            {{ _self.section_cta(path('app_review_index'), 'Read all reviews', review_count ~ ' reviews') }}
+        </section>
+
+        <section class="col-lg-5" aria-labelledby="recent-heading">
+            <div class="section-head"><h2 id="recent-heading" class="h3">Recently added</h2></div>
+            <ul class="list-unstyled recent-list">
+                {% for movie in recent_movies %}
+                    <li class="d-flex gap-3 align-items-center position-relative">
+                        <div class="recent-list__poster">{{ include('_partials/_poster.html.twig', {movie: movie}) }}</div>
+                        <div>
+                            <a href="{{ path('app_movie_show', {slug: movie.slug}) }}" class="fw-semibold stretched-link">{{ movie.title }}</a>
+                            <div class="small text-body-secondary">{{ movie.releaseYear }} &middot; {{ movie.director.name }}</div>
+                            {% if movie.addedBy %}<div class="small text-body-secondary">added by {{ movie.addedBy.displayName }}</div>{% endif %}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if is_granted('ROLE_USER') %}
+                {{ _self.section_cta(path('app_movie_new'), 'Can\'t find a film? Add it', null) }}
+            {% else %}
+                {{ _self.section_cta(path('app_movie_index', {sort: 'newest'}), 'See everything recently added', null) }}
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

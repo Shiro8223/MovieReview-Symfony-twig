@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-e319062c3a8f26f6fb185bdd5532bb9814316f5312843124e9ecdc50a40411fe-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:61:"doctrine\migrations\tools\console\command\syncmetadatacommand";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

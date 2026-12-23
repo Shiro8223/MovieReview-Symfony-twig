@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-1e2a28366c36fc3944a9c4e545b5ac2639580471ffba5be9f85e354491d9bf0f-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:44:"symfony\component\console\tester\testertrait";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

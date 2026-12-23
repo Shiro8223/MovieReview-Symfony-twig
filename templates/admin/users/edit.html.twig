@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage {{ member.displayName }}{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center"><div class="col-lg-7">
+        <a href="{{ path('app_admin_users') }}" class="small">&larr; All users</a>
+        <div class="d-flex align-items-center gap-3 my-3">
+            {{ include('_partials/_avatar.html.twig', {user: member, size: 56}) }}
+            <div>
+                <h1 class="h4 mb-0">{{ member.displayName }}</h1>
+                <div class="small text-body-secondary">{{ member.email }} &middot; {{ member.reviews|length }} reviews</div>
+            </div>
+        </div>
+        {{ form_start(form) }}
+            {{ form_errors(form) }}
+            {{ form_row(form.role, {help: 'Moderators can edit/hide any review. Administrators can also manage users and delete movies.'}) }}
+            {{ form_row(form.banned) }}
+            <button type="submit" class="btn btn-warning">Save</button>
+        {{ form_end(form) }}
+    </div></div>
+{% endblock %}

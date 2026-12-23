@@ -1,0 +1,1 @@
+{"resources":[{"@type":"Symfony\\Component\\Config\\Resource\\FileResource","resource":"C:\\Users\\Elven\\Downloads\\MovieReviews\\assets\\stimulus_bootstrap.js"},{"@type":"Symfony\\Component\\Config\\Resource\\FileExistenceResource","resource":"C:\\Users\\Elven\\Downloads\\MovieReviews\\vendor\\symfony\\stimulus-bundle\\assets\\dist\\loader.js","exists":true}]}

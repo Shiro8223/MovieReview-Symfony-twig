@@ -1,0 +1,72 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:83:"v2-2404848c86478e7268b6d9633094c8d5da3565793293f513f7c01cf5aabdadc7-8.4.28-6.75.0.6";s:4:"data";a:22:{s:13:"locatedSource";a:2:{s:5:"class";s:60:"PHPStan\BetterReflection\SourceLocator\Located\LocatedSource";s:4:"data";a:2:{s:4:"name";s:47:"Symfony\Component\Form\DataTransformerInterface";s:8:"filename";s:98:"C:/Users/Elven/Downloads/MovieReviews/vendor/composer/../symfony/form/DataTransformerInterface.php";}}s:9:"namespace";s:22:"Symfony\Component\Form";s:4:"name";s:47:"Symfony\Component\Form\DataTransformerInterface";s:9:"shortName";s:24:"DataTransformerInterface";s:11:"isInterface";b:1;s:7:"isTrait";b:0;s:6:"isEnum";b:0;s:12:"isBackedEnum";b:0;s:9:"modifiers";i:0;s:10:"docComment";s:172:"/**
+ * Transforms a value between different representations.
+ *
+ * @author Bernhard Schussek <bschussek@gmail.com>
+ *
+ * @template TValue
+ * @template TTransformedValue
+ */";s:10:"attributes";a:0:{}s:9:"startLine";i:24;s:7:"endLine";i:95;s:11:"startColumn";i:1;s:9:"endColumn";i:1;s:15:"parentClassName";N;s:20:"implementsClassNames";a:0:{}s:15:"traitClassNames";a:0:{}s:18:"immediateConstants";a:0:{}s:19:"immediateProperties";a:0:{}s:16:"immediateMethods";a:2:{s:9:"transform";a:20:{s:4:"name";s:9:"transform";s:10:"parameters";a:1:{s:5:"value";a:14:{s:4:"name";s:5:"value";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:65;s:7:"endLine";i:65;s:11:"startColumn";i:31;s:9:"endColumn";i:42;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:1884:"/**
+ * Transforms a value from the original representation to a transformed representation.
+ *
+ * This method is called when the form field is initialized with its default data, on
+ * two occasions for two types of transformers:
+ *
+ * 1. Model transformers which normalize the model data.
+ *    This is mainly useful when the same form type (the same configuration)
+ *    has to handle different kind of underlying data, e.g The DateType can
+ *    deal with strings or \DateTime objects as input.
+ *
+ * 2. View transformers which adapt the normalized data to the view format.
+ *    a/ When the form is simple, the value returned by convention is used
+ *       directly in the view and thus can only be a string or an array. In
+ *       this case the data class should be null.
+ *
+ *    b/ When the form is compound the returned value should be an array or
+ *       an object to be mapped to the children. Each property of the compound
+ *       data will be used as model data by each child and will be transformed
+ *       too. In this case data class should be the class of the object, or null
+ *       when it is an array.
+ *
+ * All transformers are called in a configured order from model data to view value.
+ * At the end of this chain the view data will be validated against the data class
+ * setting.
+ *
+ * This method must be able to deal with empty values. Usually this will
+ * be NULL, but depending on your implementation other empty values are
+ * possible as well (such as empty strings). The reasoning behind this is
+ * that data transformers must be chainable. If the transform() method
+ * of the first data transformer outputs NULL, the second must be able to
+ * process that value.
+ *
+ * @param TValue|null $value The value in the original representation
+ *
+ * @return TTransformedValue|null
+ *
+ * @throws TransformationFailedException when the transformation fails
+ */";s:9:"startLine";i:65;s:7:"endLine";i:65;s:11:"startColumn";i:5;s:9:"endColumn";i:51;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:22:"Symfony\Component\Form";s:18:"declaringClassName";s:47:"Symfony\Component\Form\DataTransformerInterface";s:21:"implementingClassName";s:47:"Symfony\Component\Form\DataTransformerInterface";s:16:"currentClassName";s:47:"Symfony\Component\Form\DataTransformerInterface";s:9:"aliasName";N;}s:16:"reverseTransform";a:20:{s:4:"name";s:16:"reverseTransform";s:10:"parameters";a:1:{s:5:"value";a:14:{s:4:"name";s:5:"value";s:7:"default";N;s:4:"type";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"isVariadic";b:0;s:5:"byRef";b:0;s:10:"isPromoted";b:0;s:10:"docComment";N;s:10:"attributes";a:0:{}s:9:"startLine";i:94;s:7:"endLine";i:94;s:11:"startColumn";i:38;s:9:"endColumn";i:49;s:14:"parameterIndex";i:0;s:10:"isOptional";b:0;}}s:16:"returnsReference";b:0;s:10:"returnType";a:2:{s:5:"class";s:55:"PHPStan\BetterReflection\Reflection\ReflectionNamedType";s:4:"data";a:2:{s:4:"name";s:5:"mixed";s:12:"isIdentifier";b:1;}}s:10:"attributes";a:0:{}s:10:"docComment";s:1110:"/**
+ * Transforms a value from the transformed representation to its original
+ * representation.
+ *
+ * This method is called when {@link Form::submit()} is called to transform the requests tainted data
+ * into an acceptable format.
+ *
+ * The same transformers are called in the reverse order so the responsibility is to
+ * return one of the types that would be expected as input of transform().
+ *
+ * This method must be able to deal with empty values. Usually this will
+ * be an empty string, but depending on your implementation other empty
+ * values are possible as well (such as NULL). The reasoning behind
+ * this is that value transformers must be chainable. If the
+ * reverseTransform() method of the first value transformer outputs an
+ * empty string, the second value transformer must be able to process that
+ * value.
+ *
+ * By convention, reverseTransform() should return NULL if an empty string
+ * is passed.
+ *
+ * @param TTransformedValue|null $value The value in the transformed representation
+ *
+ * @return TValue|null
+ *
+ * @throws TransformationFailedException when the transformation fails
+ */";s:9:"startLine";i:94;s:7:"endLine";i:94;s:11:"startColumn";i:5;s:9:"endColumn";i:58;s:10:"couldThrow";b:0;s:9:"isClosure";b:0;s:11:"isGenerator";b:0;s:10:"isVariadic";b:0;s:9:"modifiers";i:1;s:9:"namespace";s:22:"Symfony\Component\Form";s:18:"declaringClassName";s:47:"Symfony\Component\Form\DataTransformerInterface";s:21:"implementingClassName";s:47:"Symfony\Component\Form\DataTransformerInterface";s:16:"currentClassName";s:47:"Symfony\Component\Form\DataTransformerInterface";s:9:"aliasName";N;}}s:10:"traitsData";a:4:{s:7:"aliases";a:0:{}s:9:"modifiers";a:0:{}s:11:"precedences";a:0:{}s:6:"hashes";a:0:{}}}}

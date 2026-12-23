@@ -1,0 +1,35 @@
+{
+    "name": "awd/rating-bundle",
+    "description": "Reusable star-rating toolkit for Symfony: a configurable star-rating form type, Twig helpers and a Bayesian (IMDb-style) weighted-rating calculator.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": ["symfony", "bundle", "rating", "stars", "bayesian-average", "reviews"],
+    "require": {
+        "php": ">=8.2",
+        "symfony/config": "^7.4|^8.0",
+        "symfony/dependency-injection": "^7.4|^8.0",
+        "symfony/form": "^7.4|^8.0",
+        "symfony/http-kernel": "^7.4|^8.0",
+        "symfony/options-resolver": "^7.4|^8.0",
+        "symfony/validator": "^7.4|^8.0",
+        "twig/twig": "^3.10"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0|^12.0|^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Awd\\RatingBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Awd\\RatingBundle\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0-dev"
+        }
+    }
+}

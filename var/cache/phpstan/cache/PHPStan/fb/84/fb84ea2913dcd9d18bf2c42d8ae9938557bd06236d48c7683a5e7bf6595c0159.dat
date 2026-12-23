@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-eb201afa0ea4f8379aeaeb673a633017a982c639dd23ce4d88af412dfd6d9f52-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:53:"symfony\component\form\extension\core\type\searchtype";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}

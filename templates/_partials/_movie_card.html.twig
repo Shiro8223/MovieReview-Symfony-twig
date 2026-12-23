@@ -1,0 +1,21 @@
+{# One movie in a grid. Params: movie #}
+<article class="movie-card h-100">
+    <a href="{{ path('app_movie_show', {slug: movie.slug}) }}" class="movie-card__link stretched-link" aria-label="{{ movie }}">
+        {{ include('_partials/_poster.html.twig', {movie: movie}) }}
+    </a>
+    <div class="movie-card__body">
+        <h3 class="movie-card__title h6 mb-1">{{ movie.title }}</h3>
+        <div class="text-body-secondary small mb-1">{{ movie.releaseYear }} &middot; {{ movie.runningTimeLabel }} &middot; {{ movie.director.name }}</div>
+        {% if movie.reviewCount > 0 %}
+            <div class="d-flex align-items-center gap-1">
+                {{ awd_rating_stars(movie.averageRating, {size: 'sm', show_value: true}) }}
+                <span class="small text-body-secondary">({{ movie.reviewCount }})</span>
+            </div>
+        {% else %}
+            <div class="small text-body-secondary">No reviews yet</div>
+        {% endif %}
+        <div class="mt-2 d-flex flex-wrap gap-1">
+            {% for genre in movie.genres %}<span class="badge rounded-pill genre-pill">{{ genre.name }}</span>{% endfor %}
+        </div>
+    </div>
+</article>

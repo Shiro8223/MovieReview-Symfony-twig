@@ -1,0 +1,1 @@
+O:23:"PHPStan\Cache\CacheItem":2:{s:11:"variableKey";s:74:"v2-c6834a3111915d5132fb51eca1725f1459980c359986d5ce7cbdd8abe4ed31c8-8.4.28";s:4:"data";a:3:{s:7:"classes";a:1:{s:38:"symfony\component\validator\constraint";b:1;}s:9:"functions";a:0:{}s:9:"constants";a:0:{}}}
